@@ -1,0 +1,138 @@
+{
+ "_note": "بيانات متجر «العقل الإنجليزي». تُعدَّل من لوحة التحكم: /admin/ . الأسعار بالدينار العراقي.",
+ "delivery": 5000,
+ "whatsapp": "9647737359910",
+ "announcement": "",
+ "bundle": {
+  "enabled": true,
+  "price": 91000,
+  "title": "الباقة الكاملة · من A1 إلى C1",
+  "lead": "رحلتك كاملة نحو الإتقان: 5 ملازم، 150 يوماً، 6,300 كلمة وتعبير.",
+  "badge": "الأكثر طلباً · الأوفر",
+  "features": [
+   "الملازم الخمس مطبوعة: A1 · A2 · B1 · B2 · C1",
+   "خطة يومية واضحة لـ 150 يوماً مع رمز QR لكل يوم",
+   "امتحان شهادة لكل مستوى عند الانتهاء منه",
+   "توصيل واحد لكل السلسلة"
+  ]
+ },
+ "products": [
+  {
+   "id": "a1",
+   "code": "A1",
+   "name": "المستوى الأول",
+   "sub": "المبتدئ · Beginner",
+   "price": 15000,
+   "image": "img/cover-a1.jpg",
+   "link": "#a1",
+   "theme": "a1",
+   "tags": [
+    "30 يوماً",
+    "900 words",
+    "امتحان شهادة"
+   ],
+   "badge": "",
+   "inBundle": true,
+   "enabled": true,
+   "soldOut": false
+  },
+  {
+   "id": "a2",
+   "code": "A2",
+   "name": "المستوى الثاني",
+   "sub": "الأساسي · Elementary",
+   "price": 18000,
+   "image": "img/cover-a2.jpg",
+   "link": "#a2",
+   "theme": "a2",
+   "tags": [
+    "30 يوماً",
+    "1,200 words",
+    "امتحان شهادة"
+   ],
+   "badge": "",
+   "inBundle": true,
+   "enabled": true,
+   "soldOut": false
+  },
+  {
+   "id": "b1",
+   "code": "B1",
+   "name": "المستوى الثالث",
+   "sub": "المتوسط · Intermediate",
+   "price": 21000,
+   "image": "img/cover-b1.jpg",
+   "link": "#b1",
+   "theme": "b1",
+   "tags": [
+    "30 يوماً",
+    "1,200 words",
+    "امتحان شهادة"
+   ],
+   "badge": "",
+   "inBundle": true,
+   "enabled": true,
+   "soldOut": false
+  },
+  {
+   "id": "b2",
+   "code": "B2",
+   "name": "المستوى الرابع",
+   "sub": "فوق المتوسط · Upper-Intermediate",
+   "price": 24000,
+   "image": "img/cover-b2.jpg",
+   "link": "#b2",
+   "theme": "b2",
+   "tags": [
+    "30 يوماً",
+    "1,500 words",
+    "امتحان شهادة"
+   ],
+   "badge": "",
+   "inBundle": true,
+   "enabled": true,
+   "soldOut": false
+  },
+  {
+   "id": "c1",
+   "code": "C1",
+   "name": "المستوى الخامس",
+   "sub": "متقدّم · Advanced",
+   "price": 27000,
+   "image": "img/cover-c1.jpg",
+   "link": "#c1",
+   "theme": "c1",
+   "tags": [
+    "30 يوماً",
+    "1,500 words",
+    "امتحان شهادة"
+   ],
+   "badge": "",
+   "inBundle": true,
+   "enabled": true,
+   "soldOut": false
+  }
+ ],
+ "hooks": [
+  {
+   "top": "Ready to",
+   "bottom": "unlock your English mind?"
+  },
+  {
+   "top": "From your first word",
+   "bottom": "to fluent C1."
+  },
+  {
+   "top": "Speak English",
+   "bottom": "with real confidence."
+  },
+  {
+   "top": "150 days.",
+   "bottom": "One new you."
+  },
+  {
+   "top": "Stop memorizing.",
+   "bottom": "Start speaking."
+  }
+ ]
+}

@@ -940,6 +940,13 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
   .hook { opacity: 1; transform: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* store: data-driven extras */
+.announce { margin-top: 14px; display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 16px; background: color-mix(in srgb, var(--gold-2) 22%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); color: var(--ink); font-weight: 700; box-shadow: var(--shadow); }
+.announce svg { color: var(--gold); }
+.p-badge { position: absolute; top: 12px; inset-inline-end: 12px; background: var(--bad); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; z-index: 2; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.p-card.sold .p-cover img { filter: grayscale(.85); opacity: .7; }
+.p-card.sold .price b { color: var(--mute); text-decoration: line-through; text-decoration-thickness: 2px; }
 </style>
 </head>
 <body>
@@ -1173,7 +1180,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
   window.addEventListener('resize', () => { if (cfPaint) cfPaint(); }, { passive: true });
   async function home() {
     app.dataset.level = 'home';
-    const ls = await levels();
+    const ls = await levels(); await loadStore();
     view.innerHTML = `
       <section class="poster has-coach" id="poster" aria-label="سلسلة العقل الإنجليزي"><span class="orb o1"></span><span class="orb o2"></span>
         <div class="p-txt">
@@ -1215,11 +1222,11 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
 
       <div class="sec-h"><h2>احصل على الملازم المطبوعة</h2><span>Get the workbooks</span></div>
       <a class="shop-teaser" href="#store">
-        <div><span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} الباقة الكاملة · وفّر <span dir="ltr">${iqd(BUNDLE_OFF)}</span> د.ع</span>
-          <h3>السلسلة كاملة من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span> بـ <span dir="ltr">${iqd(BUNDLE)}</span> د.ع</h3>
+        <div>${SDATA.bundle.enabled ? `<span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(SDATA.bundle.title)}${BUNDLE_OFF ? ` · وفّر <span dir="ltr">${iqd(BUNDLE_OFF)}</span> د.ع` : ''}</span>
+          <h3>${esc(SDATA.bundle.title)} بـ <span dir="ltr">${iqd(BUNDLE)}</span> د.ع</h3>` : '<h3>ملازم «العقل الإنجليزي» المطبوعة</h3>'}
           <p>أو اختر ملزمة مستواك ابتداءً من <span dir="ltr">${iqd(PRICE_BASE)}</span> د.ع. توصيل لكل المحافظات بـ <span dir="ltr">${iqd(DELIVERY)}</span> د.ع والدفع عند الاستلام.</p>
           <span class="btn gold">${ICON_BAG}تسوّق الآن</span></div>
-        <div class="mini" aria-hidden="true">${BOOKS.map(b => `<img src="img/cover-${b.id}.jpg" alt="" loading="lazy">`).join('')}</div>
+        <div class="mini" aria-hidden="true">${PRODUCTS.slice(0, 6).map(p => `<img src="${p.image}" alt="" loading="lazy">`).join('')}</div>
       </a>
 
       <div class="sec-h"><h2>امتحان الشهادة</h2><span>Certificate exams</span></div>
@@ -1746,10 +1753,45 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
   }
 
   /* ---------------- store: buy the printed workbooks ---------------- */
-  // الأسعار بالدينار العراقي: عدّلها هنا فقط. A1 يبدأ بـ 15,000 وكل مستوى يزيد 3,000 (المجموع 105,000)، والباقة الكاملة بـ 91,000، والتوصيل 5,000
-  const PRICE_BASE = 15000, PRICE_STEP = 3000, BUNDLE_PRICE = 91000, DELIVERY = 5000;
-  const PRODUCTS = BOOKS.map((b, k) => ({ id: b.id, code: b.code, name: b.name, sub: b.sub, words: b.words, price: PRICE_BASE + k * PRICE_STEP }));
-  const FULL = PRODUCTS.reduce((s, p) => s + p.price, 0), BUNDLE = BUNDLE_PRICE, BUNDLE_OFF = FULL - BUNDLE;
+  // بيانات المتجر تُقرأ من store.json وتُعدَّل من لوحة التحكم /admin/. القيم هنا احتياطية فقط إن تعذّر تحميل الملف
+  const STORE_DEFAULT = { delivery: 5000, whatsapp: '9647737359910', announcement: '',
+    bundle: { enabled: true, price: 91000, title: 'الباقة الكاملة · من A1 إلى C1', lead: 'رحلتك كاملة نحو الإتقان: 5 ملازم، 150 يوماً، 6,300 كلمة وتعبير.', badge: 'الأكثر طلباً · الأوفر',
+      features: ['الملازم الخمس مطبوعة: A1 · A2 · B1 · B2 · C1', 'خطة يومية واضحة لـ 150 يوماً مع رمز QR لكل يوم', 'امتحان شهادة لكل مستوى عند الانتهاء منه', 'توصيل واحد لكل السلسلة'] },
+    products: BOOKS.map((b, k) => ({ id: b.id, code: b.code, name: b.name, sub: b.sub, price: 15000 + k * 3000, image: `img/cover-${b.id}.jpg`, link: '#' + b.id, theme: b.id, tags: ['30 يوماً', b.words + ' words', 'امتحان شهادة'], badge: '', inBundle: true, enabled: true, soldOut: false })),
+    hooks: [] };
+  let SDATA = STORE_DEFAULT, PRODUCTS = [], BUNDLE_SET = [], FULL = 0, BUNDLE = 0, BUNDLE_OFF = 0, DELIVERY = 0, PRICE_BASE = 0, ORDER_WA = CERT_WA_FALLBACK();
+  function CERT_WA_FALLBACK() { return '9647737359910'; }
+  const num = (v, d) => { const n = Math.round(Number(String(v ?? '').replace(/[^\d.]/g, ''))); return isFinite(n) && n >= 0 ? n : d; };
+  const safeId = v => String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+  const safeImg = v => { const u = String(v || ''); return /^(img\/[\w.\/-]+|https:\/\/[^\s"'<>]+)$/i.test(u) ? u : 'img/cover-a1.jpg'; };
+  const safeLink = v => { const u = String(v || ''); return /^(#[a-z0-9-]*|https:\/\/[^\s"'<>]+)$/i.test(u) ? u : ''; };
+  function applyStore(raw) {
+    const d = raw && typeof raw === 'object' ? raw : STORE_DEFAULT;
+    const list = Array.isArray(d.products) && d.products.length ? d.products : STORE_DEFAULT.products;
+    PRODUCTS = list.map((p, k) => ({ id: safeId(p.id) || ('p' + k), code: String(p.code || '').slice(0, 12), name: String(p.name || 'منتج'), sub: String(p.sub || ''),
+      price: num(p.price, 0), image: safeImg(p.image), link: safeLink(p.link), theme: /^(a1|a2|b1|b2|c1)$/.test(p.theme) ? p.theme : 'home',
+      tags: Array.isArray(p.tags) ? p.tags.map(String).filter(Boolean).slice(0, 6) : [], badge: String(p.badge || ''), inBundle: p.inBundle !== false,
+      enabled: p.enabled !== false, soldOut: !!p.soldOut })).filter(p => p.enabled);
+    const b = Object.assign({}, STORE_DEFAULT.bundle, d.bundle || {});
+    BUNDLE_SET = PRODUCTS.filter(p => p.inBundle && !p.soldOut);
+    FULL = BUNDLE_SET.reduce((s, p) => s + p.price, 0);
+    BUNDLE = num(b.price, FULL); BUNDLE_OFF = Math.max(0, FULL - BUNDLE);
+    SDATA = { ...d, bundle: { ...b, enabled: b.enabled !== false && BUNDLE_SET.length > 1, features: Array.isArray(b.features) ? b.features.map(String) : [] } };
+    DELIVERY = num(d.delivery, STORE_DEFAULT.delivery);
+    PRICE_BASE = PRODUCTS.length ? Math.min(...PRODUCTS.map(p => p.price)) : 0;
+    ORDER_WA = String(d.whatsapp || '').replace(/\D/g, '') || CERT_WA_FALLBACK();
+    if (Array.isArray(d.hooks) && d.hooks.length) { const h = d.hooks.map(x => [String(x.top || ''), String(x.bottom || '')]).filter(x => x[0] || x[1]); if (h.length) HOOKS.splice(0, HOOKS.length, ...h); }
+    // remove cart entries for products that no longer exist or are sold out
+    let changed = false; Object.keys(cart).forEach(k => { if (k === 'bundle' ? !SDATA.bundle.enabled : !PRODUCTS.some(p => p.id === k && !p.soldOut)) { delete cart[k]; changed = true; } });
+    if (changed) store.set('cart', JSON.stringify(cart));
+  }
+  let storeReady = null;
+  function loadStore() {
+    if (storeReady) return storeReady;
+    storeReady = fetch('store.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(d => { applyStore(d); paintCartBadge(); return SDATA; });
+    return storeReady;
+  }
   const GOV = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'الأنبار', 'ديالى', 'ذي قار', 'السليمانية', 'دهوك', 'كركوك', 'صلاح الدين', 'واسط', 'ميسان', 'المثنى', 'القادسية', 'حلبجة'];
   const iqd = n => Number(n).toLocaleString('en-US');
   const money = n => `<span dir="ltr">${iqd(n)}</span><small>د.ع</small>`;
@@ -1760,14 +1802,15 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
   const ICON_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
   const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  const HOOKS = [];
   /* cart: { a1: 1, ..., bundle: 1 } saved in this browser only */
   let cart = (() => { try { return JSON.parse(store.get('cart', '{}')) || {}; } catch (e) { return {}; } })();
   const saveCart = () => { store.set('cart', JSON.stringify(cart)); paintCartBadge(); };
   const cartCount = () => Object.values(cart).reduce((s, n) => s + n, 0);
   function cartLines() {
     const out = [];
-    if (cart.bundle) out.push({ key: 'bundle', name: 'الباقة الكاملة · السلسلة كاملة', sub: 'A1 · A2 · B1 · B2 · C1', unit: BUNDLE, was: FULL, qty: cart.bundle, img: 'img/cover-c1.jpg' });
-    PRODUCTS.forEach(p => { if (cart[p.id]) out.push({ key: p.id, name: `ملزمة ${p.code} · ${p.name}`, sub: p.sub, unit: p.price, qty: cart[p.id], img: `img/cover-${p.id}.jpg` }); });
+    if (cart.bundle && SDATA.bundle.enabled) out.push({ key: 'bundle', name: SDATA.bundle.title || 'الباقة الكاملة', sub: BUNDLE_SET.map(p => p.code).join(' · '), unit: BUNDLE, was: FULL, qty: cart.bundle, img: (BUNDLE_SET[BUNDLE_SET.length - 1] || {}).image || 'img/cover-c1.jpg' });
+    PRODUCTS.forEach(p => { if (cart[p.id]) out.push({ key: p.id, name: p.code ? `${p.code} · ${p.name}` : p.name, sub: p.sub, unit: p.price, qty: cart[p.id], img: p.image }); });
     return out;
   }
   function totals() {
@@ -1775,8 +1818,8 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
     return { lines, sub, disc: sub - total, items: total, ship: lines.length ? DELIVERY : 0, total: total + (lines.length ? DELIVERY : 0), n: cartCount() };
   }
   // إن كان في السلة كل الملازم الخمس منفردة، نقترح تحويلها إلى الباقة
-  const hasAllSingles = () => PRODUCTS.every(p => cart[p.id] > 0);
-  function toBundle() { PRODUCTS.forEach(p => { cart[p.id]--; if (cart[p.id] <= 0) delete cart[p.id]; }); cart.bundle = (cart.bundle || 0) + 1; saveCart(); sfx('win'); paintDrawer(); refreshStore(); toast(`✨ تم التحويل إلى الباقة الكاملة، ووفّرت <b dir="ltr">${iqd(BUNDLE_OFF)}</b> د.ع`); }
+  const hasAllSingles = () => SDATA.bundle.enabled && BUNDLE_SET.length > 1 && BUNDLE_SET.every(p => cart[p.id] > 0);
+  function toBundle() { BUNDLE_SET.forEach(p => { cart[p.id]--; if (cart[p.id] <= 0) delete cart[p.id]; }); cart.bundle = (cart.bundle || 0) + 1; saveCart(); sfx('win'); paintDrawer(); refreshStore(); toast(`✨ تم التحويل إلى الباقة الكاملة، ووفّرت <b dir="ltr">${iqd(BUNDLE_OFF)}</b> د.ع`); }
   function paintCartBadge() {
     const n = cartCount(), b = $('#cartbtn'), f = $('#fab');
     $('#cartn').textContent = n; b.classList.toggle('has', n > 0);
@@ -1791,7 +1834,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
     flyTo(fromEl, b);
     toast(`${ICON_CHECK.replace('<svg', '<svg style="width:18px;height:18px;color:#4CC38A"')} أُضيفت إلى السلّة <button id="t-open">عرض السلّة</button>`);
     const o = $('#t-open'); if (o) o.addEventListener('click', openCart);
-    if (key !== 'bundle' && hasAllSingles()) setTimeout(() => toast(`عندك الملازم الخمس! حوّلها إلى الباقة ووفّر <b dir="ltr">${iqd(BUNDLE_OFF)}</b> <button id="t-b">حوّل الآن</button>`, 6000), 900);
+    if (key !== 'bundle' && hasAllSingles()) setTimeout(() => toast(`عندك كل ملازم الباقة! حوّلها إلى الباقة ووفّر <b dir="ltr">${iqd(BUNDLE_OFF)}</b> <button id="t-b">حوّل الآن</button>`, 6000), 900);
     setTimeout(() => { const tb = $('#t-b'); if (tb) tb.addEventListener('click', toBundle); }, 950);
     refreshStore();
   }
@@ -1831,8 +1874,8 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
       d.innerHTML = head(`${ICON_BAG.replace('<svg', '<svg style="width:20px;height:20px"')} سلّتك <small dir="ltr">(${t.n})</small>`) + `
         <div class="dw-b">${t.lines.map(l => `<div class="ci"><img src="${l.img}" alt="" width="50" height="71"><div><b>${esc(l.name)}</b><small dir="ltr">${esc(l.sub)}</small><div style="font-weight:700;margin-top:2px">${money(l.unit)}${l.was ? ` <s style="color:var(--mute);font-size:12px;font-family:var(--f-en)">${iqd(l.was)}</s>` : ''}</div></div>
           <div class="qty"><button data-q="${l.key}" data-d="1" aria-label="زيادة">+</button><output>${l.qty}</output><button data-q="${l.key}" data-d="-1" aria-label="إنقاص">${l.qty > 1 ? '−' : '🗑'}</button></div></div>`).join('')}
-          ${hasAllSingles() ? `<div class="upsell"><span>${ICON_STAR.replace('<svg', '<svg style="width:16px;height:16px;color:var(--gold);vertical-align:-3px"')} عندك الملازم الخمس منفردة. حوّلها إلى <b>الباقة الكاملة</b> ووفّر <b dir="ltr">${iqd(BUNDLE_OFF)}</b> د.ع.</span><button class="btn gold" id="up-b">حوّل إلى الباقة</button></div>`
-            : !cart.bundle ? `<div class="upsell"><span>${ICON_GIFT.replace('<svg', '<svg style="width:16px;height:16px;color:var(--gold);vertical-align:-3px"')} السلسلة كاملة من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span> بـ <b dir="ltr">${iqd(BUNDLE)}</b> د.ع بدلاً من <s dir="ltr">${iqd(FULL)}</s>.</span><button class="btn" id="up-add">أضف الباقة</button></div>` : ''}
+          ${hasAllSingles() ? `<div class="upsell"><span>${ICON_STAR.replace('<svg', '<svg style="width:16px;height:16px;color:var(--gold);vertical-align:-3px"')} عندك كل ملازم الباقة منفردة. حوّلها إلى <b>الباقة الكاملة</b> ووفّر <b dir="ltr">${iqd(BUNDLE_OFF)}</b> د.ع.</span><button class="btn gold" id="up-b">حوّل إلى الباقة</button></div>`
+            : !cart.bundle && SDATA.bundle.enabled ? `<div class="upsell"><span>${ICON_GIFT.replace('<svg', '<svg style="width:16px;height:16px;color:var(--gold);vertical-align:-3px"')} السلسلة كاملة من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span> بـ <b dir="ltr">${iqd(BUNDLE)}</b> د.ع بدلاً من <s dir="ltr">${iqd(FULL)}</s>.</span><button class="btn" id="up-add">أضف الباقة</button></div>` : ''}
         </div>
         <div class="dw-f">${sumHTML(t)}<button class="btn gold lg" id="dw-next" style="justify-content:center">متابعة الطلب</button><p class="hint" style="margin:0;text-align:center">الدفع نقداً عند الاستلام · لا حاجة لبطاقة بنكية</p></div>`;
       d.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => setQty(b.dataset.q, +b.dataset.d)));
@@ -1872,7 +1915,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
         const msg = [`🛒 طلب جديد · ملازم «العقل الإنجليزي»`, `رقم الطلب: ${oid}`, '', ...t.lines.map(l => `• ${l.name} × ${l.qty} = ${iqd(l.unit * l.qty)} د.ع`), '',
           t.disc ? `الخصم: ${iqd(t.disc)} د.ع` : null, `التوصيل: ${iqd(t.ship)} د.ع`, `الإجمالي مع التوصيل: ${iqd(t.total)} د.ع`, 'الدفع: نقداً عند الاستلام', '',
           `الاسم: ${v.name.trim()}`, `الهاتف: ${v.phone}`, `المحافظة: ${v.gov}`, `العنوان: ${v.addr.trim()}`, v.note.trim() ? `ملاحظات: ${v.note.trim()}` : null].filter(x => x !== null).join('\n');
-        const url = via === 'wa' ? `https://wa.me/${CERT_WA}?text=${encodeURIComponent(msg)}` : `https://t.me/${CERT_TG}`;
+        const url = via === 'wa' ? `https://wa.me/${ORDER_WA}?text=${encodeURIComponent(msg)}` : `https://t.me/${CERT_TG}`;
         if (via === 'tg') { try { navigator.clipboard.writeText(msg); } catch (e) {} }
         window.open(url, '_blank', 'noopener');
         dwStep = 'done'; sfx('win'); confetti();
@@ -1892,6 +1935,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
 
   /* store page */
   function buyBlock(key) {
+    if (key !== 'bundle') { const pr = PRODUCTS.find(p => p.id === key); if (pr && pr.soldOut) return '<button class="btn" disabled style="justify-content:center">نفدت الكمية مؤقتاً</button>'; }
     const q = cart[key] || 0;
     return q ? `<div class="qty"><button data-q="${key}" data-d="1" aria-label="زيادة">+</button><span class="in">✓ في السلّة × <output>${q}</output></span><button data-q="${key}" data-d="-1" aria-label="إنقاص">−</button></div>`
       : `<button class="btn ${key === 'bundle' ? 'gold lg' : 'buy'}" data-add="${key}">${ICON_BAG}${key === 'bundle' ? 'احصل على الباقة الكاملة' : 'أضف إلى السلّة'}</button>`;
@@ -1905,13 +1949,13 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
     document.querySelectorAll('[data-buy]').forEach(el => { el.innerHTML = buyBlock(el.dataset.buy); bindBuy(el); });
   }
   /* trainer figure: cutout rises in with a halo, floating covers and rotating English hooks */
-  const HOOKS = [
+  HOOKS.splice(0, HOOKS.length,
     ['Ready to', 'unlock your English mind?'],
     ['From your first word', 'to fluent C1.'],
     ['Speak English', 'with real confidence.'],
     ['150 days.', 'One new you.'],
-    ['Stop memorizing.', 'Start speaking.']
-  ];
+    ['Stop memorizing.', 'Start speaking.']);
+  if (Array.isArray(SDATA.hooks) && SDATA.hooks.length) { const h = SDATA.hooks.map(x => [String(x.top || ''), String(x.bottom || '')]).filter(x => x[0] || x[1]); if (h.length) HOOKS.splice(0, HOOKS.length, ...h); }
   function coachStage(tone) {
     return `<div class="coach-stage ${tone}" aria-hidden="true">
       <span class="halo"></span><span class="halo h2"></span>
@@ -1945,7 +1989,8 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
       host.addEventListener('pointerleave', () => { st.style.setProperty('--mx', 0); st.style.setProperty('--my', 0); });
     }
   }
-  function storeView() {
+  async function storeView() {
+    await loadStore();
     app.dataset.level = 'home';
     view.innerHTML = `
       <nav class="crumbs"><a href="#">الرئيسية</a><span>›</span><span>اشترِ الملازم</span></nav>
@@ -1956,24 +2001,25 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
         <div class="trust"><span>${ICON_TRUCK}توصيل لكل المحافظات بـ <b dir="ltr">${iqd(DELIVERY)}</b> د.ع</span><span>${ICON_CASH}الدفع عند الاستلام</span><span>${ICON_SCAN}رموز QR تعمل مدى الحياة</span><span>${ICON_HEAD}المنصّة الصوتية مجانية</span></div>
       </div>${coachStage('dark')}</section>
 
-      <section class="bundle rv"><div class="bundle-in">
-        <div class="fan" aria-hidden="true">${PRODUCTS.map((p, k) => `<img src="img/cover-${p.id}.jpg" alt="" style="--k:${k - 2};--z:${5 - Math.abs(k - 2)}" loading="lazy">`).join('')}</div>
+      ${SDATA.announcement ? `<div class="announce rv">${ICON_STAR.replace('<svg', '<svg style="width:16px;height:16px;flex:none"')}<span>${esc(SDATA.announcement)}</span></div>` : ''}
+      ${SDATA.bundle.enabled ? `<section class="bundle rv"><div class="bundle-in">
+        <div class="fan" aria-hidden="true">${BUNDLE_SET.slice(0, 7).map((p, k, a) => { const c = (a.length - 1) / 2; return `<img src="${p.image}" alt="" style="--k:${k - c};--z:${10 - Math.abs(k - c)}" loading="lazy">`; }).join('')}</div>
         <div>
-          <span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} الأكثر طلباً · الأوفر</span>
-          <h2>الباقة الكاملة · من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span></h2>
-          <p class="lead">رحلتك كاملة نحو الإتقان: 5 ملازم، 150 يوماً، 6,300 كلمة وتعبير.</p>
-          <div class="price"><b>${money(BUNDLE)}</b><s dir="ltr">${iqd(FULL)}</s><span class="save">وفّر <span dir="ltr">${iqd(BUNDLE_OFF)}</span> د.ع</span></div>
-          <ul class="feat"><li>الملازم الخمس مطبوعة: <span dir="ltr">A1 · A2 · B1 · B2 · C1</span></li><li>خطة يومية واضحة لـ 150 يوماً مع رمز QR لكل يوم</li><li>امتحان شهادة لكل مستوى عند الانتهاء منه</li><li>توصيل واحد لكل السلسلة</li></ul>
+          ${SDATA.bundle.badge ? `<span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(SDATA.bundle.badge)}</span>` : ''}
+          <h2>${esc(SDATA.bundle.title)}</h2>
+          <p class="lead">${esc(SDATA.bundle.lead)}</p>
+          <div class="price"><b>${money(BUNDLE)}</b>${BUNDLE_OFF ? `<s dir="ltr">${iqd(FULL)}</s><span class="save">وفّر <span dir="ltr">${iqd(BUNDLE_OFF)}</span> د.ع</span>` : ''}</div>
+          ${SDATA.bundle.features.length ? `<ul class="feat">${SDATA.bundle.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
           <div class="buy-row" data-buy="bundle"></div>
         </div>
-      </div></section>
+      </div></section>` : ''}
 
-      <div class="sec-h rv"><h2>أو اختر ملزمة مستواك</h2><span>Single workbooks</span></div>
+      <div class="sec-h rv"><h2>${SDATA.bundle.enabled ? 'أو اختر ملزمة مستواك' : 'اختر ملزمتك'}</h2><span>Single workbooks</span></div>
       <div class="products">${PRODUCTS.map((p, k) => `
-        <article class="p-card rv" data-level="${p.id}" style="--d:${k * 0.07}s">
-          <a class="p-cover" href="#${p.id}" aria-label="جرّب محتوى ${p.code} مجاناً"><span class="p-code" dir="ltr">${p.code}</span><img src="img/cover-${p.id}.jpg" alt="غلاف ملزمة ${p.code}" loading="lazy" width="910" height="1287"><span class="p-try">جرّب اليوم الأول مجاناً ←</span></a>
-          <div class="p-body"><b class="t">${esc(p.name)}</b><small>${esc(p.sub)}</small>
-            <div class="p-meta"><span>30 يوماً</span><span dir="ltr">${p.words} words</span><span>امتحان شهادة</span></div>
+        <article class="p-card rv${p.soldOut ? ' sold' : ''}" data-level="${p.theme}" style="--d:${Math.min(k, 8) * 0.07}s">
+          ${p.link ? `<a class="p-cover" href="${esc(p.link)}" aria-label="جرّب محتوى ${esc(p.code || p.name)} مجاناً">` : '<div class="p-cover">'}${p.code ? `<span class="p-code" dir="ltr">${esc(p.code)}</span>` : ''}${p.badge ? `<span class="p-badge">${esc(p.badge)}</span>` : ''}<img src="${p.image}" alt="غلاف ${esc(p.code || p.name)}" loading="lazy" width="910" height="1287">${p.link && p.link.startsWith('#') ? '<span class="p-try">جرّب اليوم الأول مجاناً ←</span>' : ''}${p.link ? '</a>' : '</div>'}
+          <div class="p-body"><b class="t">${esc(p.name)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}
+            ${p.tags.length ? `<div class="p-meta">${p.tags.map(t => `<span dir="auto">${esc(t)}</span>`).join('')}</div>` : ''}
             <div class="price"><b>${money(p.price)}</b></div>
             <div class="p-buy" data-buy="${p.id}"></div></div>
         </article>`).join('')}</div>
@@ -1994,11 +2040,11 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
         <details><summary>هل المنصّة الصوتية مجانية؟</summary><p>نعم. المنصّة والاختبارات وتدريب النطق مجانية للجميع، والملزمة المطبوعة هي الكتاب الذي ترافقه هذه المنصّة يوماً بيوم.</p></details>
         <details><summary>هل تعمل رموز QR دائماً؟</summary><p>نعم، روابط الأيام ثابتة ولا تتغيّر، فكل رمز في الملزمة يفتح صفحته في أي وقت.</p></details>
       </div>
-      <div class="review rv" style="margin-top:18px"><div><b>عندك سؤال قبل الشراء؟</b><span>راسلنا على تيليغرام أو واتساب وسنجيبك سريعاً.</span></div><a class="btn tg" href="https://t.me/${CERT_TG}" target="_blank" rel="noopener">${SICON.tg}تيليغرام</a><a class="btn wa" href="https://wa.me/${CERT_WA}" target="_blank" rel="noopener">${SICON.wa}واتساب</a></div>`;
+      <div class="review rv" style="margin-top:18px"><div><b>عندك سؤال قبل الشراء؟</b><span>راسلنا على تيليغرام أو واتساب وسنجيبك سريعاً.</span></div><a class="btn tg" href="https://t.me/${CERT_TG}" target="_blank" rel="noopener">${SICON.tg}تيليغرام</a><a class="btn wa" href="https://wa.me/${ORDER_WA}" target="_blank" rel="noopener">${SICON.wa}واتساب</a></div>`;
     window.scrollTo(0, 0);
     refreshStore(); startHooks(view);
   }
-  paintCartBadge();
+  applyStore(null); paintCartBadge(); loadStore();
 
   /* ---------------- certificate exams ---------------- */
   // رقم واتساب ويوزر تيليغرام لطلب الشهادة: عدّلهما هنا فقط
@@ -2438,7 +2484,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
       else if ((m = h.match(/^([a-z]\d)-review$/))) await reviewView(m[1]);
       else if ((m = h.match(/^([a-z]\d)-d(\d{1,2})$/))) await dayView(m[1], parseInt(m[2], 10));
       else if (/^[a-z]\d$/.test(h)) await levelView(h);
-      else if (h === 'store') storeView();
+      else if (h === 'store') await storeView();
       else if (h === 'about') aboutView();
       else await home();
       afterRoute();
