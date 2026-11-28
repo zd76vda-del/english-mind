@@ -568,6 +568,276 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
 .qg-u { font-family: var(--f-en); font-size: 13px; color: var(--mute); word-break: break-all; margin: 0 0 8px; }
 .home-ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .home-ex .review { margin-top: 0; }
+
+/* ===================== 2026-12 premium layer: motion · audio · store ===================== */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+:root { --ease: cubic-bezier(.22,1,.36,1); --spring: cubic-bezier(.34,1.56,.64,1); --gold: #C9962B; --gold-2: #F5D27A; --ink-gold: #2A1B00;
+  --shadow-lg: 0 2px 6px rgba(20,32,51,.06), 0 22px 50px rgba(20,32,51,.14); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* scroll progress + header */
+#sprog { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: right; transform: scaleX(var(--sp, 0)); background: linear-gradient(270deg, var(--gold), var(--brand)); pointer-events: none; }
+.bar { z-index: 40; transition: box-shadow .35s var(--ease), background .35s; }
+@media (min-width: 761px) {
+  .bar { position: sticky; top: 0; background: color-mix(in srgb, var(--surface) 84%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); }
+  .ex-top { top: calc(var(--hdr, 66px) + 8px); }
+}
+.bar.scrolled { box-shadow: 0 10px 30px rgba(20,32,51,.08); }
+.navlink { transition: background .25s var(--ease), color .25s, box-shadow .25s; display: inline-flex; align-items: center; gap: 6px; }
+.navlink svg { width: 16px; height: 16px; }
+.navlink.shop, .navlink.shop[aria-current="page"] { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink-gold); font-weight: 700; box-shadow: 0 4px 14px rgba(201,150,43,.32); }
+.navlink.shop:hover { filter: brightness(1.05); background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+.iconbtn, .cartbtn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; padding: 0; flex: none; transition: transform .25s var(--ease), background .25s; }
+.iconbtn svg, .cartbtn svg { width: 19px; height: 19px; }
+.iconbtn:hover, .cartbtn:hover { background: var(--surface-2); }
+.iconbtn:active, .cartbtn:active { transform: scale(.92); }
+.badge-n { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--bad); color: #fff; font: 700 11px/19px var(--f-en); text-align: center; transform: scale(0); transition: transform .4s var(--spring); }
+.has .badge-n { transform: scale(1); }
+.bump { animation: bump .55s var(--spring); }
+@keyframes bump { 30% { transform: scale(1.2); } 60% { transform: scale(.92); } }
+
+/* page + reveal motion */
+#view.view-enter { animation: vIn .55s var(--ease) both; }
+@keyframes vIn { from { opacity: 0; transform: translateY(12px); } }
+.rv { opacity: 0; transform: translateY(20px) scale(.985); transition: opacity .75s var(--ease), transform .75s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.stage-swap > * { animation: fbIn .45s var(--ease) both; }
+.stage-swap > *:nth-child(2) { animation-delay: .04s; } .stage-swap > *:nth-child(3) { animation-delay: .08s; } .stage-swap > *:nth-child(4) { animation-delay: .12s; }
+@keyframes fbIn { from { opacity: 0; transform: translateY(10px); } }
+
+/* micro-interactions */
+.lvl, .step, .ex-card, .soc, .review, .p-card, .day, .perk { transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .25s; }
+.lvl:not([disabled]):hover, .ex-card:hover, .p-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.step:hover, .soc:hover, .day:hover, .perk:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.btn { transition: transform .2s var(--ease), box-shadow .3s var(--ease), background .25s, filter .2s, border-color .25s; }
+.btn:active, .play:active, .opt:active:not([disabled]) { transform: scale(.96); }
+.btn.primary:hover { box-shadow: 0 8px 22px color-mix(in srgb, var(--deep) 32%, transparent); }
+.btn.accent:hover { box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent); }
+.play { transition: transform .25s var(--spring), background .2s, border-color .2s; }
+.play:hover { transform: scale(1.1); }
+.row { transition: background .35s var(--ease), box-shadow .35s; }
+.prog .bar2 i { transition: width .6s var(--ease); }
+
+/* hero */
+.poster { isolation: isolate; }
+.poster .orb { position: absolute; border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none; animation: orb 16s ease-in-out infinite alternate; }
+.poster .o1 { width: 300px; height: 300px; background: var(--glow); opacity: .45; bottom: -140px; left: -80px; transition: background .9s; }
+.poster .o2 { width: 240px; height: 240px; background: var(--brand); opacity: .22; top: -100px; right: -50px; animation-duration: 20s; animation-delay: -7s; }
+@keyframes orb { to { transform: translate(50px, -36px) scale(1.18); } }
+.poster h1 { animation: vIn 1s var(--ease) both; }
+.p-en { background: linear-gradient(90deg, var(--brand), var(--glow), var(--brand)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
+@keyframes shine { to { background-position: -200% 0; } }
+.cf-item.on { box-shadow: 0 26px 50px rgba(20,32,51,.34); }
+
+/* quiz + results */
+.opt { transition: border-color .25s, background .25s, transform .2s var(--ease); }
+.opt.ok { animation: okPop .55s var(--spring); }
+.opt.bad { animation: shake .45s var(--ease); }
+@keyframes okPop { 40% { transform: scale(1.035); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.fb { animation: fbIn .45s var(--ease) both; }
+.result .sc { animation: pop .8s var(--spring) both; }
+.result .stars { animation: fbIn .6s .25s var(--ease) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.ring { transition: --p 1.3s var(--ease); }
+
+/* audio player */
+.player { background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 -10px 30px rgba(20,32,51,.08); animation: up .45s var(--ease) both; }
+@keyframes up { from { transform: translateY(100%); } }
+.eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; flex: none; }
+.eq i { width: 3px; height: 4px; background: var(--accent); border-radius: 2px; animation: eq 1s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: -.35s; } .eq i:nth-child(3) { animation-delay: -.7s; } .eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+
+/* microphone */
+.micbtn { position: relative; transition: transform .3s var(--ease), background .3s, box-shadow .3s; }
+.micbtn:hover { transform: scale(1.05); }
+.micbtn.prep { opacity: .65; pointer-events: none; }
+.micbtn.rec { animation: none; transform: scale(calc(1 + var(--lvl, 0) * .22)); box-shadow: 0 0 0 calc(6px + var(--lvl, 0) * 24px) var(--bad-soft); transition: transform .08s linear, box-shadow .08s linear; }
+.micbtn.rec.nolvl { animation: pulse 1.1s infinite; }
+.micbtn.rec::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--bad); opacity: .5; animation: ripple 1.6s var(--ease) infinite; }
+@keyframes ripple { from { transform: scale(.9); opacity: .6; } to { transform: scale(1.6); opacity: 0; } }
+
+/* voice settings dialog */
+.vdlg { border: 0; border-radius: 22px; padding: 0; width: min(480px, calc(100% - 24px)); max-height: calc(100% - 40px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); }
+.vdlg::backdrop { background: rgba(10,16,28,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.vdlg[open] { animation: dlgIn .45s var(--ease) both; }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.vd { display: grid; gap: 12px; padding: 18px; }
+.vd-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.vd-h b { display: block; font-size: 18px; }
+.vd-h small { color: var(--mute); }
+.vlist { display: grid; gap: 6px; max-height: 44vh; overflow: auto; padding: 2px; }
+.vopt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+.vopt:has(input:checked) { border-color: var(--deep); background: color-mix(in srgb, var(--deep) 8%, var(--surface)); }
+.vopt > span:nth-of-type(1) { display: grid; min-width: 0; }
+.vopt b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vopt small { color: var(--mute); font-size: 12px; }
+.vopt .q { margin-inline-start: auto; flex: none; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; }
+.q.hi { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink-gold); }
+.q.md { background: var(--brand-soft); color: var(--brand); }
+.q.lo { background: var(--surface-2); color: var(--mute); }
+.vopt .play { flex: none; }
+.sw { display: flex; align-items: center; gap: 10px; font-size: 14.5px; cursor: pointer; }
+.sw input { width: 20px; height: 20px; accent-color: var(--deep); }
+.vtip { margin: 0; font-size: 13px; line-height: 1.8; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+.vd-f { display: flex; justify-content: flex-end; }
+
+/* toast */
+.toast { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 50%; z-index: 95; transform: translate(-50%, 24px); background: var(--ink); color: var(--surface); padding: 10px 18px; border-radius: 99px; font-size: 14px; display: flex; gap: 10px; align-items: center; opacity: 0; transition: opacity .4s var(--ease), transform .45s var(--ease); pointer-events: none; box-shadow: var(--shadow-lg); max-width: calc(100% - 24px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast button { border: 0; background: transparent; color: var(--gold-2); font-weight: 700; padding: 0; white-space: nowrap; }
+.toast { white-space: nowrap; }
+body:has(#player:not([hidden])) .toast, body:has(#fab:not([hidden])) .toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+
+/* store: hero */
+.shop-hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 26px; padding: 30px 24px; color: #fff; box-shadow: var(--shadow-lg);
+  background: radial-gradient(90% 120% at 0% 100%, rgba(245,210,122,.32), transparent 60%), radial-gradient(80% 90% at 100% 0%, rgba(125,176,255,.32), transparent 60%), linear-gradient(135deg, #0D1B36, #1C3D78); }
+.shop-hero .orb { position: absolute; border-radius: 50%; filter: blur(50px); z-index: -1; animation: orb 14s ease-in-out infinite alternate; }
+.shop-hero .o1 { width: 260px; height: 260px; background: #F5D27A; opacity: .3; bottom: -120px; left: -60px; }
+.shop-hero .o2 { width: 200px; height: 200px; background: #7DB0FF; opacity: .3; top: -90px; right: -40px; animation-delay: -6s; }
+.shop-hero .kicker { background: rgba(255,255,255,.14); color: #FFE7A8; }
+.shop-hero h1 { margin: 12px 0 8px; font-size: clamp(26px, 5.4vw, 40px); line-height: 1.2; text-wrap: balance; }
+.shop-hero p { margin: 0; color: rgba(255,255,255,.84); max-width: 62ch; line-height: 1.85; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.trust span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+.trust svg { width: 15px; height: 15px; color: var(--gold-2); flex: none; }
+
+/* store: bundle */
+.bundle { position: relative; margin-top: 18px; border-radius: 28px; padding: 2px; background: linear-gradient(135deg, var(--gold-2), var(--gold) 35%, #8A5A00 55%, var(--gold-2) 80%); background-size: 300% 300%; animation: goldflow 9s ease infinite; box-shadow: 0 22px 54px rgba(201,150,43,.24); }
+@keyframes goldflow { 50% { background-position: 100% 100%; } }
+.bundle-in { border-radius: 26px; background: var(--surface); padding: 22px; display: grid; gap: 18px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 760px) { .bundle-in { grid-template-columns: 1fr 1.05fr; padding: 30px; gap: 28px; } }
+.tag-best { display: inline-flex; align-items: center; gap: 6px; justify-self: start; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink-gold); font-weight: 800; font-size: 12.5px; padding: 4px 12px; border-radius: 99px; }
+.bundle h2 { margin: 10px 0 4px; font-size: clamp(22px, 4.4vw, 30px); line-height: 1.25; }
+.bundle .lead { margin: 0; color: var(--mute); line-height: 1.8; }
+.fan { position: relative; height: 250px; }
+.fan img { position: absolute; bottom: 8px; left: 50%; width: min(128px, 30vw); height: auto; aspect-ratio: 910 / 1287; object-fit: cover; border-radius: 4px 9px 9px 4px; box-shadow: 0 16px 32px rgba(20,32,51,.3); transform-origin: 50% 130%; transform: translateX(-50%) rotate(calc(var(--k) * 12deg)); transition: transform .7s var(--ease); z-index: var(--z); }
+.bundle:hover .fan img { transform: translateX(-50%) rotate(calc(var(--k) * 16deg)) translateY(-8px); }
+.price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.price b { font-family: var(--f-disp); font-weight: 800; font-size: 32px; line-height: 1.1; color: var(--ink); }
+.price b small, .sum-row b small, .fab-cart b small { font-family: var(--f-ar); font-size: .5em; font-weight: 700; color: var(--mute); margin-inline-start: 4px; }
+.price s { color: var(--mute); font-family: var(--f-en); font-size: 16px; }
+.save { background: var(--good-soft); color: var(--good); font-weight: 700; font-size: 13px; padding: 3px 11px; border-radius: 99px; }
+.feat { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.feat li { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; line-height: 1.6; }
+.feat li::before { content: "✓"; flex: none; width: 21px; height: 21px; border-radius: 50%; background: var(--good-soft); color: var(--good); font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 1px; }
+.btn.gold { background: linear-gradient(135deg, var(--gold-2), var(--gold)); border: 0; color: var(--ink-gold); font-weight: 800; box-shadow: 0 8px 22px rgba(201,150,43,.32); }
+.btn.gold:hover { filter: brightness(1.05); box-shadow: 0 12px 28px rgba(201,150,43,.42); }
+.btn.lg { padding: 12px 22px; font-size: 15.5px; }
+.buy-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+
+/* store: products */
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px; }
+.p-card { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+.p-cover { position: relative; display: grid; place-items: center; padding: 26px 0 20px; perspective: 900px; text-decoration: none;
+  background: radial-gradient(80% 70% at 50% 100%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 72%), color-mix(in srgb, var(--deep) 10%, var(--surface)); }
+.p-cover img { width: 56%; max-width: 150px; height: auto; aspect-ratio: 910 / 1287; object-fit: cover; border-radius: 3px 8px 8px 3px; box-shadow: 0 18px 32px rgba(20,32,51,.3); transform: rotateY(-10deg); transition: transform .7s var(--ease); }
+.p-card:hover .p-cover img { transform: rotateY(0) translateY(-6px) scale(1.04); }
+.p-code { position: absolute; top: 12px; inset-inline-start: 12px; background: var(--deep); color: #fff; font: 800 13px var(--f-disp); padding: 3px 11px; border-radius: 99px; letter-spacing: .02em; }
+.p-try { position: absolute; bottom: 10px; inset-inline-end: 10px; font-size: 11.5px; background: var(--surface); color: var(--ink); border-radius: 99px; padding: 3px 10px; box-shadow: var(--shadow); opacity: 0; transform: translateY(6px); transition: .35s var(--ease); }
+.p-card:hover .p-try, .p-cover:focus-visible .p-try { opacity: 1; transform: none; }
+.p-body { padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; }
+.p-body .t { font-size: 17px; }
+.p-body small { color: var(--mute); }
+.p-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.p-meta span { font-size: 12px; background: var(--surface-2); color: var(--mute); border-radius: 99px; padding: 2px 9px; }
+.p-body .price { margin-top: 4px; }
+.p-body .price b { font-size: 24px; }
+.p-buy { margin-top: 8px; min-height: 42px; display: grid; }
+.btn.buy { justify-content: center; background: var(--deep); border-color: var(--deep); color: #fff; font-weight: 700; }
+.qty { display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid var(--line); border-radius: 99px; padding: 3px; background: var(--surface-2); animation: fbIn .35s var(--ease) both; }
+.qty button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--surface); font: 700 18px/1 var(--f-en); display: grid; place-items: center; padding: 0; box-shadow: 0 1px 3px rgba(20,32,51,.12); transition: transform .2s var(--spring); }
+.qty button:active { transform: scale(.88); }
+.qty output { font: 800 15px var(--f-en); min-width: 24px; text-align: center; }
+.qty .in { font-size: 12.5px; color: var(--good); font-weight: 700; }
+
+/* store: perks + faq */
+.perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; }
+.perk { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 4px; align-content: start; box-shadow: var(--shadow); }
+.perk .ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--gold-2) 50%, var(--surface)), color-mix(in srgb, var(--gold) 30%, var(--surface))); color: var(--ink-gold); margin-bottom: 6px; }
+.perk .ic svg { width: 21px; height: 21px; }
+.perk b { font-size: 15.5px; }
+.perk span { font-size: 14px; color: var(--mute); line-height: 1.7; }
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; box-shadow: var(--shadow); transition: border-color .25s; }
+.faq details[open] { border-color: color-mix(in srgb, var(--deep) 40%, var(--line)); }
+.faq summary { cursor: pointer; list-style: none; padding: 15px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font: 700 22px/1 var(--f-en); color: var(--mute); transition: transform .35s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 15px; color: var(--mute); line-height: 1.85; animation: fbIn .4s var(--ease) both; }
+
+/* home: store teaser */
+.shop-teaser { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 18px; grid-template-columns: 1fr; align-items: center; margin-top: 16px; border-radius: 24px; padding: 22px; color: #fff; text-decoration: none; box-shadow: var(--shadow-lg);
+  background: radial-gradient(70% 120% at 0% 100%, rgba(245,210,122,.3), transparent 60%), linear-gradient(135deg, #0D1B36, #1C3D78); }
+@media (min-width: 760px) { .shop-teaser { grid-template-columns: 1fr auto; padding: 26px 30px; } }
+.shop-teaser h3 { margin: 10px 0 6px; font-size: clamp(20px, 4vw, 25px); line-height: 1.3; }
+.shop-teaser p { margin: 0 0 14px; color: rgba(255,255,255,.82); line-height: 1.8; }
+.shop-teaser .mini { display: flex; justify-content: center; padding-inline-start: 26px; }
+.shop-teaser .mini img { width: 66px; height: auto; aspect-ratio: 910 / 1287; object-fit: cover; border-radius: 3px 6px 6px 3px; box-shadow: 0 12px 24px rgba(0,0,0,.4); margin-inline-start: -26px; transition: transform .55s var(--ease); }
+.shop-teaser:hover .mini img { transform: translateY(-8px) rotate(-3deg); }
+.shop-teaser .mini img:nth-child(2) { transition-delay: .04s; } .shop-teaser .mini img:nth-child(3) { transition-delay: .08s; } .shop-teaser .mini img:nth-child(4) { transition-delay: .12s; } .shop-teaser .mini img:nth-child(5) { transition-delay: .16s; }
+
+/* cart drawer */
+.scrim { position: fixed; inset: 0; z-index: 70; background: rgba(10,16,28,.48); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 71; width: min(430px, 100%); background: var(--surface); color: var(--ink); box-shadow: 20px 0 60px rgba(10,16,28,.25); display: flex; flex-direction: column;
+  transform: translateX(-105%); visibility: hidden; transition: transform .55s var(--ease), visibility 0s .55s; }
+.drawer.open { transform: none; visibility: visible; transition: transform .55s var(--ease); }
+.dw-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line); padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+.dw-h h2 { margin: 0; font-size: 18px; display: flex; gap: 8px; align-items: center; }
+.dw-h h2 small { font: 700 13px var(--f-en); color: var(--mute); }
+.dw-b { flex: 1; overflow: auto; padding: 14px 18px; display: grid; gap: 10px; align-content: start; }
+.dw-f { border-top: 1px solid var(--line); padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; }
+.ci { display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 16px; animation: fbIn .4s var(--ease) both; }
+.ci img { width: 50px; height: auto; aspect-ratio: 910 / 1287; object-fit: cover; border-radius: 3px 6px 6px 3px; box-shadow: 0 4px 10px rgba(20,32,51,.18); }
+.ci b { display: block; font-size: 14.5px; }
+.ci small { color: var(--mute); font-family: var(--f-en); font-size: 13px; }
+.ci .qty button { width: 28px; height: 28px; font-size: 16px; }
+.ci .qty { padding: 2px; }
+.sum-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; color: var(--mute); }
+.sum-row b { font-family: var(--f-en); color: var(--ink); }
+.sum-row.disc b { color: var(--good); }
+.sum-row.total { font-size: 16px; color: var(--ink); font-weight: 700; padding-top: 6px; border-top: 1px dashed var(--line); }
+.sum-row.total b { font-size: 24px; font-family: var(--f-disp); }
+.upsell { border: 1px dashed var(--gold); background: color-mix(in srgb, var(--gold-2) 14%, var(--surface)); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; line-height: 1.7; }
+.upsell .btn { justify-self: start; }
+.empty { text-align: center; padding: 44px 10px; color: var(--mute); display: grid; gap: 12px; justify-items: center; }
+.empty svg { width: 58px; height: 58px; opacity: .45; }
+.co { display: grid; gap: 11px; }
+.co label { display: grid; gap: 5px; font-size: 13.5px; font-weight: 700; }
+.co input, .co select, .co textarea { font: inherit; font-size: 15.5px; font-weight: 400; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; transition: border-color .2s, box-shadow .2s; }
+.co textarea { min-height: 70px; resize: vertical; }
+.co input:focus, .co select:focus, .co textarea:focus { outline: none; border-color: var(--deep); box-shadow: 0 0 0 4px color-mix(in srgb, var(--deep) 14%, transparent); }
+.co .bad-f input, .co .bad-f select { border-color: var(--bad); }
+.co .em { color: var(--bad); font-size: 12.5px; font-weight: 400; min-height: 0; }
+.co-sum { background: var(--surface-2); border-radius: 14px; padding: 10px 14px; display: grid; gap: 4px; font-size: 14px; }
+.done-ok { text-align: center; display: grid; gap: 10px; justify-items: center; padding: 26px 4px 8px; }
+.done-ok .check { width: 80px; height: 80px; border-radius: 50%; background: var(--good); color: #fff; display: grid; place-items: center; animation: pop .7s var(--spring) both; box-shadow: 0 0 0 10px var(--good-soft); }
+.done-ok .check svg { width: 40px; height: 40px; stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .6s .35s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.done-ok h3 { margin: 6px 0 0; font-size: 21px; }
+.done-ok p { margin: 0; color: var(--mute); line-height: 1.8; }
+.oid { font: 800 18px var(--f-en); letter-spacing: .06em; background: var(--surface-2); padding: 6px 14px; border-radius: 10px; direction: ltr; }
+.fab-cart { position: fixed; z-index: 30; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border: 0; border-radius: 18px; background: var(--ink); color: var(--surface); font: inherit; font-weight: 700; box-shadow: var(--shadow-lg); animation: up .5s var(--ease) both; }
+.fab-cart b { font-family: var(--f-disp); font-size: 18px; }
+.fab-cart b small { color: inherit; opacity: .7; }
+.fab-cart .badge-n { position: static; transform: none; display: inline-block; margin-inline-start: 6px; }
+@media (min-width: 761px) { .fab-cart { inset-inline: auto 24px; min-width: 320px; } }
+body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
+.fly { position: fixed; z-index: 99; pointer-events: none; object-fit: cover; border-radius: 6px; box-shadow: 0 14px 30px rgba(20,32,51,.35); }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 96; overflow: hidden; }
+.confetti i { position: absolute; top: -14px; width: 8px; height: 13px; border-radius: 2px; animation: fall var(--t) cubic-bezier(.2,.6,.4,1) var(--dl) forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 108vh) rotate(var(--r)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #view.view-enter, .poster .orb, .shop-hero .orb, .p-en, .bundle, .eq i, .opt.ok, .opt.bad, .fb, .result .sc, .result .stars, .stage-swap > *, .player, .qty, .ci, .micbtn.rec::after, .confetti, .fab-cart, .vdlg[open] { animation: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
@@ -575,10 +845,12 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
 <div dir="rtl" id="app" data-level="home">
   <header class="bar"><div class="wrap">
     <a class="brand" href="#" aria-label="الصفحة الرئيسية"><img src="img/logo-full.png" alt="Ayham Academy" width="560" height="545"><span class="bt"><b dir="ltr">The English Mind</b><span>العقل الإنجليزي</span></span></a>
-    <nav class="nav" aria-label="القائمة"><a class="navlink" data-nav="exam" href="#exam">امتحانات الشهادة</a><a class="navlink" data-nav="verify" href="#verify">تحقّق من شهادة</a><a class="navlink" data-nav="about" id="nav-about" href="#about">عن المدرّب</a></nav>
+    <nav class="nav" aria-label="القائمة"><a class="navlink shop" data-nav="store" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>اشترِ الملازم</a><a class="navlink" data-nav="exam" href="#exam">امتحانات الشهادة</a><a class="navlink" data-nav="verify" href="#verify">تحقّق من شهادة</a><a class="navlink" data-nav="about" id="nav-about" href="#about">عن المدرّب</a></nav>
     <div class="prefs">
       <div class="seg" role="group" aria-label="اللهجة"><button id="acc-us" data-acc="us">أمريكي</button><button id="acc-uk" data-acc="uk">بريطاني</button></div>
       <div class="seg" role="group" aria-label="السرعة"><button id="rate-slow" data-rate="0.72">بطيء</button><button id="rate-norm" data-rate="0.95">عادي</button></div>
+      <button class="iconbtn" id="vset" aria-label="إعدادات الصوت" title="إعدادات الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
+      <button class="cartbtn" id="cartbtn" aria-label="سلّة المشتريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge-n" id="cartn">0</span></button>
     </div>
   </div></header>
   <main class="wrap" id="view" aria-live="polite">
@@ -605,10 +877,17 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
       <div class="f-brand"><span class="logo-tile f-tile"><img src="img/logo-full.png" alt="Ayham Academy" width="560" height="545" loading="lazy"></span><div><b dir="ltr">The English Mind</b><span>العقل الإنجليزي · من A1 إلى C1</span></div></div>
       <div class="f-icons" id="f-icons"></div>
     </div>
-    <nav class="f-nav" aria-label="روابط الموقع"><a href="#">الرئيسية</a><a href="#a1">A1</a><a href="#a2">A2</a><a href="#b1">B1</a><a href="#b2">B2</a><a href="#c1">C1</a><a href="#exam">امتحانات الشهادة</a><a href="#verify">تحقّق من شهادة</a><a href="#about">عن المدرّب</a></nav>
+    <nav class="f-nav" aria-label="روابط الموقع"><a href="#">الرئيسية</a><a href="#store">اشترِ الملازم</a><a href="#a1">A1</a><a href="#a2">A2</a><a href="#b1">B1</a><a href="#b2">B2</a><a href="#c1">C1</a><a href="#exam">امتحانات الشهادة</a><a href="#verify">تحقّق من شهادة</a><a href="#about">عن المدرّب</a></nav>
     <p class="f-copy">© 2026 <span dir="ltr">Ayham Academy</span> · م. أيهم محمد قاسم. جميع الحقوق محفوظة. يُمنع نسخ محتوى ملازم «العقل الإنجليزي» أو هذه المنصّة أو إعادة نشره دون إذن.</p>
   </div></footer>
+  <div id="sprog" aria-hidden="true"></div>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dw-t" aria-hidden="true"></aside>
+  <dialog class="vdlg" id="vdlg" aria-labelledby="vd-t"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="fab-cart" id="fab" hidden></button>
   <div class="player" id="player" hidden><div class="wrap">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <div class="now" id="now"></div>
     <button class="btn primary" id="stop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>إيقاف</button>
   </div></div>
@@ -666,38 +945,97 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
   /* ---------------- speech ---------------- */
   const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
   let voices = [];
-  function loadVoices() { if (synth) voices = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang)); }
+  function loadVoices() { if (!synth) return; voices = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang)); if ($('#vdlg') && $('#vdlg').open) paintVoiceDlg(); }
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
-  const GOOD = /(natural|neural|google|samantha|daniel|serena|karen|moira|aaron|nicky|arthur|martha|premium|enhanced)/i;
+  // ترتيب الأصوات: الأصوات العصبية الطبيعية أولاً، ثم أصوات الأجهزة المحسّنة، والأصوات الآلية القديمة أخيراً
+  const VQ = [
+    [/natural|neural|online \(natural\)/i, 100],
+    [/premium|enhanced|siri/i, 90],
+    [/google (us|uk) english/i, 80],
+    [/\b(ava|zoe|evan|nathan|joelle|noelle|allison|susan|tom|samantha|alex|serena|daniel|kate|oliver|jamie|stephanie|martha|arthur)\b/i, 64],
+    [/aria|jenny|guy|sonia|ryan|libby|michelle|christopher|eric|steffan|roger|emma|brian|andrew|ana/i, 60],
+    [/google/i, 55],
+    [/zira|david|mark|hazel|george|susan|fred|albert|bad news|bells|boing|bubbles|cellos|whisper|wobble|zarvox|trinoids|organ|jester|superstar|grandma|grandpa|junior|ralph|kathy|eddy|flo|reed|rocko|sandy|shelley/i, -40]
+  ];
+  const vScore = v => { let s = 0; for (const [re, p] of VQ) if (re.test(v.name)) { s = Math.max(s, p); if (p < 0) { s = p; break; } } return s + (v.localService ? 0 : 6) + (v.default ? 2 : 0); };
+  const vTier = v => { const s = vScore(v); return s >= 85 ? ['hi', 'فاخر · طبيعي'] : s >= 50 ? ['md', 'واضح'] : ['lo', 'عادي']; };
   function pickVoices() {
     const lang = state.accent === 'uk' ? /^en[-_]GB/i : /^en[-_]US/i;
     let pool = voices.filter(v => lang.test(v.lang));
     if (!pool.length) pool = voices.slice();
-    pool.sort((a, b) => (GOOD.test(b.name) ? 1 : 0) - (GOOD.test(a.name) ? 1 : 0));
-    return [pool[0] || null, pool[1] || pool[0] || null];
+    pool.sort((a, b) => vScore(b) - vScore(a));
+    const pref = store.get('voice-' + state.accent, '');
+    const v1 = (pref && pool.find(v => v.voiceURI === pref)) || pool[0] || null;
+    // الصوت الثاني للحوارات: أفضل صوت مختلف عن الأول
+    const v2 = pool.find(v => v !== v1 && vScore(v) >= Math.min(vScore(v1 || {}), 50)) || pool.find(v => v !== v1) || v1;
+    return [v1, v2];
   }
-  let queue = [], qi = 0, token = 0;
-  function stop() { token++; queue = []; if (synth) synth.cancel(); clearOn(); $('#player').hidden = true; }
-  function clearOn() { document.querySelectorAll('.on').forEach(e => e.classList.remove('on')); }
+  let queue = [], qi = 0, token = 0, keepAlive = 0;
+  function stop() { token++; queue = []; clearInterval(keepAlive); if (synth) synth.cancel(); clearOn(); $('#player').hidden = true; }
+  function clearOn() { document.querySelectorAll('.row.on, .sen.on').forEach(e => e.classList.remove('on')); }
   function play(items) {
     if (!synth) { showErr(); return; }
     stop(); const my = ++token; queue = items; qi = 0;
     const [v1, v2] = pickVoices();
+    // Chrome يقطع الكلام الطويل بعد ~15 ثانية: إيقاف واستئناف دوري يمنع ذلك
+    if (!/iPhone|iPad|Mac/.test(navigator.userAgent)) keepAlive = setInterval(() => { if (synth.speaking && !synth.paused) { synth.pause(); synth.resume(); } }, 10000);
     const next = () => {
       if (my !== token) return;
-      if (qi >= queue.length) { clearOn(); $('#player').hidden = true; return; }
+      if (qi >= queue.length) { clearInterval(keepAlive); clearOn(); $('#player').hidden = true; return; }
       const it = queue[qi++];
       clearOn(); if (it.el) { it.el.classList.add('on'); if (queue.length > 1) it.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       $('#player').hidden = false; $('#now').innerHTML = (it.label ? esc(it.label) + ' · ' : '') + '<b dir="ltr">' + esc(it.text) + '</b>';
       const u = new SpeechSynthesisUtterance(it.text);
       const v = it.voice === 2 ? v2 : v1; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = state.accent === 'uk' ? 'en-GB' : 'en-US';
-      u.rate = state.rate * (it.rate || 1); u.pitch = it.voice === 2 && v1 === v2 ? 1.18 : 1;
-      u.onend = () => setTimeout(next, it.gap ?? 350);
-      u.onerror = () => setTimeout(next, 200);
+      u.rate = Math.min(1.4, state.rate * (it.rate || 1)); u.volume = 1;
+      u.pitch = it.voice === 2 && v1 === v2 ? 1.16 : 1;
+      let moved = false; const go = ms => { if (moved) return; moved = true; clearTimeout(guard); setTimeout(next, ms); };
+      // حارس: بعض المتصفحات لا تُطلق onend أحياناً فيتوقف التشغيل المتتابع
+      const guard = setTimeout(() => go(150), 2500 + it.text.length * 140 / Math.max(.5, u.rate));
+      u.onend = () => go(it.gap ?? 350);
+      u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') return; go(200); };
       synth.speak(u);
     };
-    next();
+    if (synth.speaking || synth.pending) setTimeout(next, 60); else next();
   }
+  /* voice settings */
+  function paintVoiceDlg() {
+    const d = $('#vdlg'); const lang = state.accent === 'uk' ? /^en[-_]GB/i : /^en[-_]US/i;
+    let pool = voices.filter(v => lang.test(v.lang)); if (!pool.length) pool = voices.slice();
+    pool.sort((a, b) => vScore(b) - vScore(a));
+    const [cur] = pickVoices(); const hasHi = pool.some(v => vScore(v) >= 85);
+    d.innerHTML = `<div class="vd">
+      <div class="vd-h"><div><b id="vd-t">إعدادات الصوت</b><small>اختر أوضح صوت ${state.accent === 'uk' ? 'بريطاني' : 'أمريكي'} على جهازك</small></div><button class="iconbtn" id="vd-x" aria-label="إغلاق">✕</button></div>
+      <div class="vlist">${pool.length ? pool.map(v => { const [k, l] = vTier(v); return `<label class="vopt"><input type="radio" name="vv" value="${esc(v.voiceURI)}" ${v === cur ? 'checked' : ''}><span><b dir="ltr">${esc(v.name.replace(/^Microsoft |^Google /, '').replace(/ Online \(Natural\)/, ''))}</b><small dir="ltr">${esc(v.lang)}${v.localService ? '' : ' · online'}</small></span><span class="q ${k}">${l}</span><button type="button" class="play s" data-try="${esc(v.voiceURI)}" aria-label="جرّب الصوت">${ICON}</button></label>`; }).join('') : '<p class="hint">لا توجد أصوات إنجليزية على هذا الجهاز.</p>'}</div>
+      <label class="sw"><input type="checkbox" id="sfx-t" ${sfxOn() ? 'checked' : ''}>مؤثرات صوتية للأزرار والنتائج</label>
+      ${hasHi ? '' : `<p class="vtip"><b>للحصول على صوت فاخر طبيعي:</b> افتح المنصّة في متصفح <b dir="ltr">Microsoft Edge</b> (أصوات Natural)، أو على الآيفون من الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← الإنجليزية، ونزّل صوتاً «محسّناً» مثل <span dir="ltr">Ava</span> أو <span dir="ltr">Evan</span>.</p>`}
+      <div class="vd-f"><button class="btn primary" id="vd-ok">تم</button></div></div>`;
+    d.querySelectorAll('input[name="vv"]').forEach(r => r.addEventListener('change', () => { store.set('voice-' + state.accent, r.value); sfx('tick'); }));
+    d.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const v = voices.find(x => x.voiceURI === b.dataset.try); stop(); const u = new SpeechSynthesisUtterance('Welcome to The English Mind. Listen, repeat, and speak with confidence.'); if (v) { u.voice = v; u.lang = v.lang; } u.rate = state.rate; synth.speak(u); }));
+    $('#vd-x').addEventListener('click', () => d.close()); $('#vd-ok').addEventListener('click', () => d.close());
+    $('#sfx-t').addEventListener('change', e => { store.set('sfx', e.target.checked ? '1' : '0'); sfx('tick'); });
+  }
+  $('#vset').addEventListener('click', () => { const d = $('#vdlg'); if (!synth) { showErr(); return; } loadVoices(); paintVoiceDlg(); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+  $('#vdlg').addEventListener('click', e => { if (e.target.id === 'vdlg') e.target.close(); });
+
+  /* ---------------- UI sound effects (WebAudio, no files) ---------------- */
+  let actx = null;
+  const sfxOn = () => store.get('sfx', '1') === '1';
+  function sfx(kind) {
+    if (!sfxOn()) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime, out = actx.createGain(); out.gain.value = .5; out.connect(actx.destination);
+      const tone = (f, at, dur, type = 'sine', vol = .16) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0 + at); g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + dur); o.connect(g); g.connect(out); o.start(t0 + at); o.stop(t0 + at + dur + .05); };
+      if (kind === 'ok') { tone(659.25, 0, .22); tone(987.77, .09, .34); tone(1318.5, .09, .3, 'sine', .05); }
+      else if (kind === 'bad') { tone(220, 0, .2, 'triangle', .14); tone(185, .1, .26, 'triangle', .12); }
+      else if (kind === 'add') { tone(880, 0, .1, 'sine', .12); tone(1174.66, .07, .2, 'sine', .14); }
+      else if (kind === 'rec') { tone(740, 0, .12, 'sine', .12); tone(1108.73, .1, .18, 'sine', .12); }
+      else if (kind === 'win') { [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => tone(f, k * .1, .5, 'sine', .13)); tone(1567.98, .42, .7, 'sine', .05); }
+      else tone(1200, 0, .05, 'sine', .07);
+    } catch (e) {}
+  }
+  function toast(html, ms = 2600) { const t = $('#toast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); }
   function showErr() {
     if ($('.err')) return;
     const d = document.createElement('div'); d.className = 'err';
@@ -735,13 +1073,13 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
     app.dataset.level = 'home';
     const ls = await levels();
     view.innerHTML = `
-      <section class="poster" id="poster" aria-label="سلسلة العقل الإنجليزي">
+      <section class="poster" id="poster" aria-label="سلسلة العقل الإنجليزي"><span class="orb o1"></span><span class="orb o2"></span>
         <div class="p-txt">
           <span class="p-eyebrow"><b dir="ltr">Ayham Academy</b><i class="sep"></i>منصّة صوتية مجانية</span>
           <h1>العقل الإنجليزي <span class="p-en" lang="en" dir="ltr">The English Mind</span></h1>
           <p>خمس ملازم تأخذك خطوة بخطوة من الصفر حتى المستوى المتقدّم <span dir="ltr">C1</span>، ومعها هذه المنصّة المجانية: صوت لكل كلمة وجملة، واختبار لكل يوم، وتدريب على النطق، وامتحان شهادة لكل مستوى.</p>
           <div class="p-stats"><div><b>5</b><span>مستويات</span></div><div><b>6,300</b><span>كلمة وتعبير</span></div><div><b>150</b><span>يوماً</span></div><div><b class="ar">مجاناً</b><span>بلا تسجيل</span></div></div>
-          <div class="p-cta"><a class="btn primary" href="#a1">ابدأ من المستوى الأول</a><a class="btn" href="#exam">امتحانات الشهادة</a></div>
+          <div class="p-cta"><a class="btn primary" href="#a1">ابدأ من المستوى الأول</a><a class="btn gold" href="#store">${ICON_BAG}اشترِ الملازم</a><a class="btn" href="#exam">امتحانات الشهادة</a></div>
         </div>
         <div class="p-show">
           <div class="cf" id="cf" tabindex="0" role="group" aria-roledescription="carousel" aria-label="أغلفة ملازم السلسلة">
@@ -763,12 +1101,6 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
           <span class="meta">${l.file ? `<span>30 يوماً</span><span dir="ltr">${l.words} words</span>` : '<span>30 يوماً</span><em>قريباً</em>'}</span>
         </button>`).join('')}</div>
 
-      <div class="sec-h"><h2>امتحان الشهادة</h2><span>Certificate exams</span></div>
-      <div class="home-ex">
-        <div class="review"><div><b>امتحان شهادة لكل مستوى</b><span>من 30 سؤالاً في <span dir="ltr">A1</span> إلى 70 سؤالاً في <span dir="ltr">C1</span>: مفردات وقواعد وقراءة واستماع، مؤقّت ويُصحَّح فوراً. النجاح من <span dir="ltr">60%</span>، ثم اطلب شهادتك.</span></div><a class="btn accent" href="#exam">${ICON_QUIZ}ابدأ الامتحان</a></div>
-        <div class="review"><div><b>تحقّق من شهادة</b><span>اكتب الرقم التسلسلي أو امسح رمز QR المطبوع على الشهادة للتأكّد من صحّتها.</span></div><a class="btn" href="#verify">${ICON_SCAN}تحقّق الآن</a></div>
-      </div>
-
       <div class="sec-h"><h2>كيف تستخدم المنصّة؟</h2><span>How it works</span></div>
       <div class="steps">
         <div class="step"><span class="ic">${ICON_SCAN}</span><b>امسح رمز اليوم</b><span>في أعلى كل يوم داخل الملزمة رمز QR يفتح صفحته هنا مباشرة. أو اختر المستوى ثم اليوم من القائمة.</span></div>
@@ -777,6 +1109,21 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
         <div class="step"><span class="ic">${ICON_MIC}</span><b>درّب نطقك</b><span>انطق الكلمة بالميكروفون، وتخبرك المنصّة بنسبة المطابقة والكلمات التي تحتاج تدريباً.</span></div>
       </div>
       <div class="chips"><span>لهجة أمريكية أو بريطانية</span><span>سرعة بطيئة أو عادية</span><span>بحث بالعربي والإنجليزي</span><span>تقدّمك يُحفظ على جهازك</span><span>مجانية وبدون حساب</span><span>للهاتف والحاسبة</span></div>
+
+      <div class="sec-h"><h2>احصل على الملازم المطبوعة</h2><span>Get the workbooks</span></div>
+      <a class="shop-teaser" href="#store">
+        <div><span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} الباقة الكاملة · وفّر <span dir="ltr">${iqd(BUNDLE_OFF)}</span> د.ع</span>
+          <h3>السلسلة كاملة من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span> بـ <span dir="ltr">${iqd(BUNDLE)}</span> د.ع</h3>
+          <p>أو اختر ملزمة مستواك ابتداءً من <span dir="ltr">${iqd(PRICE_BASE)}</span> د.ع. توصيل لكل المحافظات والدفع عند الاستلام.</p>
+          <span class="btn gold">${ICON_BAG}تسوّق الآن</span></div>
+        <div class="mini" aria-hidden="true">${BOOKS.map(b => `<img src="img/cover-${b.id}.jpg" alt="" loading="lazy">`).join('')}</div>
+      </a>
+
+      <div class="sec-h"><h2>امتحان الشهادة</h2><span>Certificate exams</span></div>
+      <div class="home-ex">
+        <div class="review"><div><b>امتحان شهادة لكل مستوى</b><span>من 30 سؤالاً في <span dir="ltr">A1</span> إلى 70 سؤالاً في <span dir="ltr">C1</span>: مفردات وقواعد وقراءة واستماع، مؤقّت ويُصحَّح فوراً. النجاح من <span dir="ltr">60%</span>، ثم اطلب شهادتك.</span></div><a class="btn accent" href="#exam">${ICON_QUIZ}ابدأ الامتحان</a></div>
+        <div class="review"><div><b>تحقّق من شهادة</b><span>اكتب الرقم التسلسلي أو امسح رمز QR المطبوع على الشهادة للتأكّد من صحّتها.</span></div><a class="btn" href="#verify">${ICON_SCAN}تحقّق الآن</a></div>
+      </div>
 
       <div class="sec-h"><h2>المدرّب ومؤلف السلسلة</h2><span>Meet your trainer</span></div>
       <section class="coach">
@@ -1035,7 +1382,7 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
     const show = () => {
       if (i >= qs.length) return finish();
       const q = qs[i];
-      view.querySelector('#stage').innerHTML = `
+      (view.querySelector('#stage').classList.remove('stage-swap'), void view.querySelector('#stage').offsetWidth, view.querySelector('#stage').classList.add('stage-swap'), view.querySelector('#stage')).innerHTML = `
         <div class="prog"><span dir="ltr">${i + 1} / ${qs.length}</span><span class="bar2"><i style="width:${(i / qs.length) * 100}%"></i></span><span dir="ltr">✓ ${right}</span></div>
         ${qPrompt(q)}
         <div class="opts">${q.opts.map((o, k) => `<button class="opt${q.ar ? '' : ' en'}" data-k="${k}">${esc(o.label)}</button>`).join('')}</div>
@@ -1046,7 +1393,7 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
       view.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
         const o = q.opts[+b.dataset.k];
         view.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (q.opts[+x.dataset.k].ok) x.classList.add('ok'); });
-        if (o.ok) right++; else { b.classList.add('bad'); wrong.push(q.w); }
+        if (o.ok) { right++; sfx('ok'); } else { b.classList.add('bad'); wrong.push(q.w); sfx('bad'); }
         $('#fb').innerHTML = `<div class="fb ${o.ok ? 'ok' : 'bad'}"><button class="play" id="fbp" aria-label="استمع للجملة">${ICON}</button><div class="txt">
           <div class="v">${o.ok ? 'إجابة صحيحة' : 'الإجابة الصحيحة: <span dir="ltr">' + esc(q.ar ? q.w.m : q.w.w) + '</span>'}</div>
           <div class="wline"><span class="w" style="font-size:16px">${esc(q.w.w)}</span><span class="m">${esc(q.w.m)}</span></div><div class="sent">${esc(q.w.s)}</div></div></div>
@@ -1058,8 +1405,8 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
     const finish = () => {
       const pct = right / qs.length, stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
       const msg = ['راجع كلمات اليوم واستمع لها مرة أخرى، ثم أعد الاختبار.', 'بداية جيدة. ركّز على الكلمات التي أخطأت فيها.', 'أداء جيد جداً! راجع أخطاءك القليلة.', 'ممتاز! أنت تتقن كلمات هذا اليوم.'][stars];
-      ctx.save(right, qs.length);
-      view.querySelector('#stage').innerHTML = `
+      ctx.save(right, qs.length); sfx(stars >= 2 ? 'win' : 'tick'); if (stars === 3) confetti();
+      (view.querySelector('#stage').classList.remove('stage-swap'), void view.querySelector('#stage').offsetWidth, view.querySelector('#stage').classList.add('stage-swap'), view.querySelector('#stage')).innerHTML = `
         <div class="result"><div class="sc">${right}/${qs.length}</div><div class="stars" aria-label="${stars} من 3">${'★'.repeat(stars)}<s>${'★'.repeat(3 - stars)}</s></div><p>${msg}</p></div>
         ${wrong.length ? `<h3 style="margin:18px 0 8px;font-size:16px">كلمات تحتاج مراجعة</h3><div class="list">${wrong.map(w => wordRow(w)).join('')}</div>` : ''}
         <div class="next">${wrong.length ? '<button class="btn accent" id="again">أعد الأسئلة التي أخطأت فيها</button>' : ''}<button class="btn" id="fresh">اختبار جديد</button><a class="btn primary" href="${ctx.back}">${esc(ctx.backLabel)}</a></div>`;
@@ -1106,17 +1453,49 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
   /* ---------------- pronunciation ---------------- */
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   let micStream = null, micMode = SR ? 'unknown' : 'fallback', recog = null;
-  function closeMic() { try { if (recog) recog.abort(); } catch (e) {} recog = null; if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; } }
+  // Android: تشغيل التسجيل والتعرّف على الصوت معاً يسبب خطأ audio-capture، لذلك لا نسجّل هناك
+  const IS_ANDROID = /Android/i.test(navigator.userAgent);
+  let meterRaf = 0, meterSrc = null;
+  function stopMeter() { cancelAnimationFrame(meterRaf); meterRaf = 0; try { if (meterSrc) meterSrc.disconnect(); } catch (e) {} meterSrc = null; }
+  function releaseStream() { stopMeter(); if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; } }
+  function closeMic() { try { if (recog) recog.abort(); } catch (e) {} recog = null; releaseStream(); }
   async function ensureMic() {
-    if (micMode !== 'unknown') return micMode;
+    if (micMode === 'fallback') return micMode;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return (micMode = 'fallback');
-    try { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); return (micMode = 'live'); } catch (e) { return (micMode = 'fallback'); }
+    if (micMode === 'live' && IS_ANDROID) return micMode;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (IS_ANDROID) releaseStream(); // أخذنا الإذن فقط، ونحرّر الميكروفون للتعرّف على الصوت
+      return (micMode = 'live');
+    } catch (e) { return (micMode = e && e.name === 'NotFoundError' ? 'fallback' : 'fallback'); }
   }
-  const norm = t => t.toLowerCase().replace(/[’‘]/g, "'").replace(/\bsb's\b/g, "someone's").replace(/\bsb\b/g, 'someone').replace(/\bsth\b/g, 'something')
-    .replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function startMeter(el) {
+    if (!micStream || !el) { if (el) el.classList.add('nolvl'); return; }
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+      meterSrc = actx.createMediaStreamSource(micStream); const an = actx.createAnalyser(); an.fftSize = 512; meterSrc.connect(an);
+      const buf = new Uint8Array(an.fftSize); let sm = 0;
+      const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const x of buf) { const d = (x - 128) / 128; s += d * d; }
+        sm = sm * .7 + Math.min(1, Math.sqrt(s / buf.length) * 5) * .3; el.style.setProperty('--lvl', sm.toFixed(3)); meterRaf = requestAnimationFrame(tick); };
+      tick();
+    } catch (e) { el.classList.add('nolvl'); }
+  }
+  const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const numWord = n => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + ONES[n % 10] : '') : n < 1000 ? ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + numWord(n % 100) : '') : String(n);
+  const SAY_CONTR = [[/\bcan't\b/g, 'can not'], [/\bwon't\b/g, 'will not'], [/\bshan't\b/g, 'shall not'], [/\b(\w+)n't\b/g, '$1 not'], [/\b(i)'m\b/g, '$1 am'], [/\b(\w+)'re\b/g, '$1 are'], [/\b(\w+)'ve\b/g, '$1 have'], [/\b(\w+)'ll\b/g, '$1 will'], [/\b(i|you|he|she|we|they)'d\b/g, '$1 would'], [/\b(it|that|what|there|here|who|he|she|where|how)'s\b/g, '$1 is'], [/\blet's\b/g, 'let us'], [/\bcannot\b/g, 'can not']];
+  const norm = t => { let s = String(t).toLowerCase().replace(/[’‘`]/g, "'").replace(/\bsb's\b/g, "someone's").replace(/\bsb\b/g, 'someone').replace(/\bsth\b/g, 'something').replace(/&/g, ' and ').replace(/%/g, ' percent');
+    s = s.replace(/\b(\d+)(st|nd|rd|th)\b/g, (m, n) => { const o = { 1: 'first', 2: 'second', 3: 'third', 5: 'fifth', 8: 'eighth', 9: 'ninth', 12: 'twelfth', 20: 'twentieth', 30: 'thirtieth' }[+n]; return o || (+n < 100 ? numWord(+n) + 'th' : n); }).replace(/\d{1,3}(,\d{3})+/g, m => m.replace(/,/g, '')).replace(/\b\d{1,3}\b/g, m => numWord(+m));
+    for (const [re, r] of SAY_CONTR) s = s.replace(re, r);
+    return s.replace(/-/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').replace(/\s+/g, ' ').trim(); };
   function lev(a, b) { const m = a.length, n = b.length; if (!m || !n) return Math.max(m, n); let p = Array.from({ length: n + 1 }, (_, j) => j);
     for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
-  const same = (a, b) => a === b || (a.length > 4 && lev(a, b) <= 1);
+  // كلمات تُنطق بالطريقة نفسها تماماً، فلا نحاسب الطالب إن كتبها المتصفح بشكل آخر
+  const HOMO = [['there', 'their', 'theyre'], ['to', 'too', 'two'], ['your', 'youre'], ['its', 'it'], ['here', 'hear'], ['know', 'no'], ['write', 'right'], ['by', 'buy', 'bye'], ['for', 'four'], ['one', 'won'], ['see', 'sea'], ['meet', 'meat'], ['week', 'weak'], ['hour', 'our'], ['which', 'witch'], ['whether', 'weather'], ['knew', 'new'], ['would', 'wood'], ['flower', 'flour'], ['mail', 'male'], ['sale', 'sail'], ['pair', 'pear'], ['peace', 'piece'], ['allowed', 'aloud'], ['whole', 'hole'], ['eight', 'ate'], ['son', 'sun'], ['road', 'rode'], ['tail', 'tale'], ['wait', 'weight'], ['wear', 'where'], ['ok', 'okay']];
+  const HMAP = new Map(); HOMO.forEach((g, k) => g.forEach(w => HMAP.set(w, k)));
+  // الإملاء البريطاني والأمريكي للكلمة نفسها (colour/color, organise/organize, centre/center, travelled/traveled)
+  const spell = w => w.replace(/our(s|ed|ing)?$/, 'or$1').replace(/is(e|ed|es|ing|ation)$/, 'iz$1').replace(/yse$/, 'yze').replace(/([^aeiou])re$/, '$1er').replace(/([aeiou])ll(ed|ing|er)$/, '$1l$2').replace(/ogue$/, 'og');
+  const same = (a, b) => a === b || spell(a) === spell(b) || (HMAP.has(a) && HMAP.get(a) === HMAP.get(b)) || (a.length > 5 && lev(a, b) <= 1) || (a.length > 8 && lev(a, b) <= 2);
   function scoreOne(target, heard) {
     const T = norm(target).split(' ').filter(Boolean), H = norm(heard).split(' ').filter(Boolean);
     const dp = Array.from({ length: T.length + 1 }, () => new Array(H.length + 1).fill(0));
@@ -1147,7 +1526,7 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
       const all = items(); const it = all[i]; const m = sayMap(id, n);
       view.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
       paintMastery();
-      view.querySelector('#stage').innerHTML = `
+      (view.querySelector('#stage').classList.remove('stage-swap'), void view.querySelector('#stage').offsetWidth, view.querySelector('#stage').classList.add('stage-swap'), view.querySelector('#stage')).innerHTML = `
         <div class="prog"><span dir="ltr">${i + 1} / ${all.length}</span><span class="bar2"><i style="width:${((i + 1) / all.length) * 100}%"></i></span><span dir="ltr">${m[it.key] ? 'best ' + m[it.key] + '%' : ''}</span></div>
         <p class="qk">١. استمع للنموذج · ٢. اضغط الميكروفون وانطق · ٣. شاهد نتيجتك</p>
         <div class="${mode === 'w' ? 'qbig' : 'qsent'}" style="${mode === 's' ? 'font-weight:700;font-size:20px' : ''}">${esc(it.text)}</div>
@@ -1166,7 +1545,7 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
       $('#mic').addEventListener('click', () => listen(it));
       if (micMode === 'fallback') fallbackUI(it);
     };
-    const reset = () => { stop(); try { if (recog) recog.abort(); } catch (e) {} if (myUrl) { URL.revokeObjectURL(myUrl); myUrl = null; } };
+    const reset = () => { stop(); attempt++; busy = false; stopMeter(); try { if (recog) recog.abort(); } catch (e) {} try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} if (myUrl) { URL.revokeObjectURL(myUrl); myUrl = null; } };
     const saveBest = (it, p) => { const m = sayMap(id, n); if (!m[it.key] || p > m[it.key]) { m[it.key] = p; store.set(`say-${id}-${n}`, JSON.stringify(m)); } paintMastery(); };
     const showMine = () => { const b = $('#mine'); if (!b || !myUrl) return; b.hidden = false; b.onclick = () => { stop(); try { new Audio(myUrl).play().catch(() => {}); } catch (e) {} }; };
     function fallbackUI(it) {
@@ -1181,35 +1560,295 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
         view.querySelectorAll('[data-sr]').forEach(b => b.addEventListener('click', () => { saveBest(it, +b.dataset.sr); $('#st').textContent = 'تم حفظ تقييمك. انتقل إلى العنصر التالي.'; }));
       });
     }
+    // كل محاولة لها رقم خاص، فلا تظهر نتيجة محاولة قديمة على كلمة جديدة
+    let attempt = 0, busy = false;
+    const ERR = {
+      'no-speech': 'لم أسمع شيئاً. اقترب من الميكروفون وانطق بصوت واضح بعد الإشارة.',
+      'audio-capture': 'لم نتمكّن من استخدام الميكروفون. تأكّد أنه غير مستخدم في تطبيق آخر، ثم حاول مرة أخرى.',
+      'network': 'التعرّف على الصوت يحتاج اتصالاً بالإنترنت. تحقّق من الاتصال وحاول مرة أخرى.',
+      'language-not-supported': 'المتصفح لا يدعم التعرّف على الإنجليزية. جرّب Chrome أو Safari.'
+    };
     async function listen(it) {
-      stop();
-      const st = $('#st'), mic = $('#mic');
-      if ((await ensureMic()) !== 'live') { render(); return; }
-      try {
-        chunks = []; rec = null;
-        if (window.MediaRecorder && micStream) { rec = new MediaRecorder(micStream); rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; rec.onstop = () => { if (chunks.length) { if (myUrl) URL.revokeObjectURL(myUrl); myUrl = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); showMine(); } }; rec.start(); }
-      } catch (e) { rec = null; }
-      recog = new SR(); recog.lang = state.accent === 'uk' ? 'en-GB' : 'en-US'; recog.interimResults = false; recog.maxAlternatives = 5; recog.continuous = false;
-      mic.classList.add('rec'); st.textContent = 'أنا أستمع… انطق الآن.';
-      let done = false; const timer = setTimeout(() => { try { recog.stop(); } catch (e) {} }, 8000);
-      const end = () => { clearTimeout(timer); mic.classList.remove('rec'); try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} };
-      recog.onresult = e => {
-        done = true; const alts = [...e.results[0]].map(a => a.transcript);
-        const best = alts.map(a => scoreOne(it.text, a)).sort((x, y) => y.pct - x.pct)[0];
+      if (busy) { try { recog && recog.stop(); } catch (e) {} return; }   // ضغطة ثانية = إنهاء التسجيل الآن
+      busy = true; const my = ++attempt; const live = () => my === attempt && document.contains(mic);
+      stop(); sfx('rec');
+      const st = $('#st'), mic = $('#mic'), res = $('#res');
+      mic.classList.add('prep'); st.textContent = 'جارٍ تجهيز الميكروفون…';
+      if ((await ensureMic()) !== 'live') { busy = false; render(); return; }
+      if (!live()) { busy = false; return; }
+      // ننتظر قليلاً حتى يتوقف صوت النموذج تماماً، كي لا يلتقطه الميكروفون
+      await new Promise(r => setTimeout(r, 260));
+      if (!live()) { busy = false; return; }
+      if (!micStream && !IS_ANDROID) { try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch (e) {} }
+      chunks = []; rec = null;
+      if (!IS_ANDROID && window.MediaRecorder && micStream) {
+        try {
+          const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+          rec = type ? new MediaRecorder(micStream, { mimeType: type }) : new MediaRecorder(micStream);
+          const r0 = rec; r0.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+          r0.onstop = () => { if (my !== attempt || !chunks.length) return; if (myUrl) URL.revokeObjectURL(myUrl); myUrl = URL.createObjectURL(new Blob(chunks, { type: r0.mimeType || 'audio/webm' })); showMine(); };
+          r0.start();
+        } catch (e) { rec = null; }
+      }
+      const r = new SR(); recog = r;
+      r.lang = state.accent === 'uk' ? 'en-GB' : 'en-US'; r.interimResults = true; r.maxAlternatives = 8; r.continuous = false;
+      let done = false, finished = false, interim = '';
+      const words = it.text.split(/\s+/).length;
+      const timer = setTimeout(() => { try { r.stop(); } catch (e) {} }, Math.min(16000, 5500 + words * 650));
+      const end = () => { if (finished) return; finished = true; clearTimeout(timer); stopMeter(); busy = false;
+        if (document.contains(mic)) { mic.classList.remove('rec', 'prep', 'nolvl'); mic.style.removeProperty('--lvl'); mic.setAttribute('aria-label', 'اضغط وانطق'); }
+        try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} };
+      const show = alts => {
+        const best = alts.filter(Boolean).map(a => scoreOne(it.text, a)).sort((x, y) => y.pct - x.pct)[0];
+        if (!best) return false;
         const [msg, col] = band(best.pct); saveBest(it, best.pct);
-        st.textContent = '';
-        $('#res').innerHTML = `<div class="sres"><div class="ring" style="--p:${best.pct};--ring-c:${col}"><span>${best.pct}%</span></div><div>
+        st.textContent = ''; sfx(best.pct >= 70 ? 'ok' : 'bad');
+        res.innerHTML = `<div class="sres stage-swap"><div class="ring" style="--p:0;--ring-c:${col}"><span>${best.pct}%</span></div><div>
           <b>${msg}</b><div class="tr" style="margin-top:6px">ما سمعته:</div><div class="heard">${esc(best.heard) || '—'}</div>
           ${best.T.length > 1 ? `<div class="tr" style="margin-top:6px">الكلمات المطلوبة:</div><div class="heard">${best.T.map((t, k) => `<span class="${best.flags[k] ? 'hit' : 'miss'}">${esc(t)}</span>`).join('')}</div>` : ''}</div></div>`;
+        const ring = res.querySelector('.ring'); requestAnimationFrame(() => requestAnimationFrame(() => ring.style.setProperty('--p', best.pct)));
+        return true;
       };
-      recog.onerror = e => { end(); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micMode = 'fallback'; closeMic(); render(); return; }
-        st.textContent = e.error === 'no-speech' ? 'لم أسمع شيئاً. اقترب من الميكروفون وحاول مرة أخرى.' : 'تعذّر التعرّف على الصوت هذه المرة. حاول مرة أخرى.'; };
-      recog.onend = () => { end(); if (!done && st.textContent.startsWith('أنا أستمع')) st.textContent = 'لم أسمع شيئاً واضحاً. حاول مرة أخرى.'; };
-      try { recog.start(); } catch (e) { end(); st.textContent = 'تعذّر تشغيل الميكروفون. حاول مرة أخرى.'; }
+      r.onstart = () => { if (!live()) return; mic.classList.remove('prep'); mic.classList.add('rec'); mic.setAttribute('aria-label', 'اضغط لإنهاء التسجيل'); st.textContent = 'أنا أستمع… انطق الآن. اضغط الميكروفون مرة أخرى عند الانتهاء.'; startMeter(mic); };
+      r.onresult = e => {
+        if (!live()) return;
+        const last = e.results[e.results.length - 1]; if (!last) return;
+        if (!last.isFinal) { interim = last[0] ? last[0].transcript : interim; st.textContent = '… ' + interim; return; }
+        done = true; if (!show([...last].map(a => a.transcript))) done = false;
+      };
+      r.onerror = e => {
+        if (!live()) { end(); return; }
+        end();
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micMode = 'fallback'; closeMic(); render(); return; }
+        if (e.error === 'aborted') return;
+        if (e.error === 'no-speech' && interim) { done = true; show([interim]); return; }
+        st.textContent = ERR[e.error] || 'تعذّر التعرّف على الصوت هذه المرة. حاول مرة أخرى.';
+      };
+      r.onend = () => {
+        end(); if (!live()) return;
+        // بعض المتصفحات تنهي التسجيل دون نتيجة نهائية: نستخدم آخر ما سُمع
+        if (!done && interim) { done = true; show([interim]); return; }
+        if (!done && st.textContent && !st.textContent.startsWith('لم') && !st.textContent.startsWith('تعذّر') && !st.textContent.startsWith('التعرّف') && !st.textContent.startsWith('المتصفح')) st.textContent = 'لم أسمع شيئاً واضحاً. حاول مرة أخرى.';
+      };
+      try { r.start(); } catch (e) { end(); st.textContent = 'تعذّر تشغيل الميكروفون. انتظر ثانية ثم حاول مرة أخرى.'; }
     }
     view.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('say-mode', mode); i = 0; reset(); render(); }));
     render();
   }
+
+  /* ---------------- store: buy the printed workbooks ---------------- */
+  // الأسعار بالدينار العراقي: عدّلها هنا فقط. A1 يبدأ بـ 15,000 وكل مستوى يزيد 4,000، والباقة الكاملة عليها خصم 5,000
+  const PRICE_BASE = 15000, PRICE_STEP = 4000, BUNDLE_OFF = 5000;
+  const PRODUCTS = BOOKS.map((b, k) => ({ id: b.id, code: b.code, name: b.name, sub: b.sub, words: b.words, price: PRICE_BASE + k * PRICE_STEP }));
+  const FULL = PRODUCTS.reduce((s, p) => s + p.price, 0), BUNDLE = FULL - BUNDLE_OFF;
+  const GOV = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف', 'كربلاء', 'بابل', 'الأنبار', 'ديالى', 'ذي قار', 'السليمانية', 'دهوك', 'كركوك', 'صلاح الدين', 'واسط', 'ميسان', 'المثنى', 'القادسية', 'حلبجة'];
+  const iqd = n => Number(n).toLocaleString('en-US');
+  const money = n => `<span dir="ltr">${iqd(n)}</span><small>د.ع</small>`;
+  const ICON_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+  const ICON_TRUCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+  const ICON_CASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>';
+  const ICON_GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s-.5 4 4 4zM12 8s1.5-5 4-4 .5 4-4 4z"/></svg>';
+  const ICON_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  /* cart: { a1: 1, ..., bundle: 1 } saved in this browser only */
+  let cart = (() => { try { return JSON.parse(store.get('cart', '{}')) || {}; } catch (e) { return {}; } })();
+  const saveCart = () => { store.set('cart', JSON.stringify(cart)); paintCartBadge(); };
+  const cartCount = () => Object.values(cart).reduce((s, n) => s + n, 0);
+  function cartLines() {
+    const out = [];
+    if (cart.bundle) out.push({ key: 'bundle', name: 'الباقة الكاملة · السلسلة كاملة', sub: 'A1 · A2 · B1 · B2 · C1', unit: BUNDLE, was: FULL, qty: cart.bundle, img: 'img/cover-c1.jpg' });
+    PRODUCTS.forEach(p => { if (cart[p.id]) out.push({ key: p.id, name: `ملزمة ${p.code} · ${p.name}`, sub: p.sub, unit: p.price, qty: cart[p.id], img: `img/cover-${p.id}.jpg` }); });
+    return out;
+  }
+  function totals() {
+    const lines = cartLines(), sub = lines.reduce((s, l) => s + (l.was || l.unit) * l.qty, 0), total = lines.reduce((s, l) => s + l.unit * l.qty, 0);
+    return { lines, sub, disc: sub - total, total, n: cartCount() };
+  }
+  // إن كان في السلة كل الملازم الخمس منفردة، نقترح تحويلها إلى الباقة
+  const hasAllSingles = () => PRODUCTS.every(p => cart[p.id] > 0);
+  function toBundle() { PRODUCTS.forEach(p => { cart[p.id]--; if (cart[p.id] <= 0) delete cart[p.id]; }); cart.bundle = (cart.bundle || 0) + 1; saveCart(); sfx('win'); paintDrawer(); refreshStore(); toast('✨ تم التحويل إلى الباقة الكاملة، ووفّرت <b dir="ltr">5,000</b> د.ع'); }
+  function paintCartBadge() {
+    const n = cartCount(), b = $('#cartbtn'), f = $('#fab');
+    $('#cartn').textContent = n; b.classList.toggle('has', n > 0);
+    b.setAttribute('aria-label', n ? `سلّة المشتريات: ${n}` : 'سلّة المشتريات');
+    const show = n > 0 && location.hash === '#store' && !$('#drawer').classList.contains('open');
+    f.hidden = !show;
+    if (show) { const t = totals(); f.innerHTML = `<span>${ICON_BAG.replace('<svg', '<svg style="width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px"')}عرض السلّة<span class="badge-n">${n}</span></span><b dir="ltr">${iqd(t.total)} <small>د.ع</small></b>`; }
+  }
+  function addToCart(key, fromEl) {
+    cart[key] = (cart[key] || 0) + 1; saveCart(); sfx('add');
+    const b = $('#cartbtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    flyTo(fromEl, b);
+    toast(`${ICON_CHECK.replace('<svg', '<svg style="width:18px;height:18px;color:#4CC38A"')} أُضيفت إلى السلّة <button id="t-open">عرض السلّة</button>`);
+    const o = $('#t-open'); if (o) o.addEventListener('click', openCart);
+    if (key !== 'bundle' && hasAllSingles()) setTimeout(() => toast(`عندك الملازم الخمس! حوّلها إلى الباقة ووفّر <b dir="ltr">5,000</b> <button id="t-b">حوّل الآن</button>`, 6000), 900);
+    setTimeout(() => { const tb = $('#t-b'); if (tb) tb.addEventListener('click', toBundle); }, 950);
+    refreshStore();
+  }
+  function setQty(key, d) { cart[key] = Math.max(0, (cart[key] || 0) + d); if (!cart[key]) delete cart[key]; saveCart(); sfx('tick'); refreshStore(); if ($('#drawer').classList.contains('open')) paintDrawer(); }
+  function flyTo(fromEl, to) {
+    if (!fromEl || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const img = fromEl.closest('.p-card, .bundle')?.querySelector('img'); if (!img) return;
+    const a = img.getBoundingClientRect(), z = to.getBoundingClientRect();
+    const f = img.cloneNode(); f.className = 'fly'; Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    document.body.appendChild(f);
+    f.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${(z.left + z.width / 2) - (a.left + a.width / 2)}px, ${(z.top + z.height / 2) - (a.top + a.height / 2)}px) scale(.12) rotate(-18deg)`, opacity: .4 }],
+      { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => f.remove();
+  }
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.createElement('div'); c.className = 'confetti'; const cols = ['#F5D27A', '#C9962B', '#1D5FBF', '#4CC38A', '#FF7A59', '#B58CFF'];
+    c.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};--t:${(1.6 + Math.random() * 1.6).toFixed(2)}s;--dl:${(Math.random() * .35).toFixed(2)}s;--dx:${Math.round(Math.random() * 200 - 100)}px;--r:${Math.round(Math.random() * 720 - 360)}deg"></i>`).join('');
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+  }
+
+  /* cart drawer + checkout */
+  let lastFocus = null, dwStep = 'cart';
+  function openCart() { lastFocus = document.activeElement; dwStep = 'cart'; paintDrawer(); const d = $('#drawer'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); document.body.style.overflow = 'hidden'; paintCartBadge(); setTimeout(() => { const x = $('#dw-x'); if (x) x.focus(); }, 60); }
+  function closeCart() { const d = $('#drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('open'); document.body.style.overflow = ''; paintCartBadge(); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+  $('#cartbtn').addEventListener('click', openCart); $('#fab').addEventListener('click', openCart); $('#scrim').addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('open')) closeCart(); });
+  const sumHTML = t => `${t.disc ? `<div class="sum-row"><span>المجموع قبل الخصم</span><b>${money(t.sub)}</b></div><div class="sum-row disc"><span>خصم الباقة</span><b>− ${money(t.disc)}</b></div>` : ''}
+    <div class="sum-row"><span>التوصيل</span><b style="font-family:var(--f-ar);font-size:13px">يُحدَّد حسب المحافظة</b></div>
+    <div class="sum-row total"><span>الإجمالي</span><b>${money(t.total)}</b></div>`;
+  function paintDrawer() {
+    const d = $('#drawer'), t = totals();
+    const head = (title) => `<div class="dw-h"><h2 id="dw-t">${title}</h2><button class="iconbtn" id="dw-x" aria-label="إغلاق">✕</button></div>`;
+    if (dwStep === 'done') return;
+    if (!t.n) { d.innerHTML = head(`${ICON_BAG.replace('<svg', '<svg style="width:20px;height:20px"')} سلّتك`) + `<div class="dw-b"><div class="empty">${ICON_BAG}<b>سلّتك فارغة</b><span>اختر الملزمة التي تناسب مستواك، أو وفّر مع الباقة الكاملة.</span><a class="btn gold" href="#store" id="dw-shop">تصفّح الملازم</a></div></div>`;
+      $('#dw-x').addEventListener('click', closeCart); $('#dw-shop').addEventListener('click', closeCart); return; }
+    if (dwStep === 'cart') {
+      d.innerHTML = head(`${ICON_BAG.replace('<svg', '<svg style="width:20px;height:20px"')} سلّتك <small dir="ltr">(${t.n})</small>`) + `
+        <div class="dw-b">${t.lines.map(l => `<div class="ci"><img src="${l.img}" alt="" width="50" height="71"><div><b>${esc(l.name)}</b><small dir="ltr">${esc(l.sub)}</small><div style="font-weight:700;margin-top:2px">${money(l.unit)}${l.was ? ` <s style="color:var(--mute);font-size:12px;font-family:var(--f-en)">${iqd(l.was)}</s>` : ''}</div></div>
+          <div class="qty"><button data-q="${l.key}" data-d="1" aria-label="زيادة">+</button><output>${l.qty}</output><button data-q="${l.key}" data-d="-1" aria-label="إنقاص">${l.qty > 1 ? '−' : '🗑'}</button></div></div>`).join('')}
+          ${hasAllSingles() ? `<div class="upsell"><span>${ICON_STAR.replace('<svg', '<svg style="width:16px;height:16px;color:var(--gold);vertical-align:-3px"')} عندك الملازم الخمس منفردة. حوّلها إلى <b>الباقة الكاملة</b> ووفّر <b dir="ltr">5,000</b> د.ع.</span><button class="btn gold" id="up-b">حوّل إلى الباقة</button></div>`
+            : !cart.bundle ? `<div class="upsell"><span>${ICON_GIFT.replace('<svg', '<svg style="width:16px;height:16px;color:var(--gold);vertical-align:-3px"')} السلسلة كاملة من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span> بـ <b dir="ltr">${iqd(BUNDLE)}</b> د.ع بدلاً من <s dir="ltr">${iqd(FULL)}</s>.</span><button class="btn" id="up-add">أضف الباقة</button></div>` : ''}
+        </div>
+        <div class="dw-f">${sumHTML(t)}<button class="btn gold lg" id="dw-next" style="justify-content:center">متابعة الطلب</button><p class="hint" style="margin:0;text-align:center">الدفع نقداً عند الاستلام · لا حاجة لبطاقة بنكية</p></div>`;
+      d.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => setQty(b.dataset.q, +b.dataset.d)));
+      const ub = $('#up-b'); if (ub) ub.addEventListener('click', toBundle);
+      const ua = $('#up-add'); if (ua) ua.addEventListener('click', () => { cart.bundle = 1; saveCart(); sfx('add'); paintDrawer(); refreshStore(); });
+      $('#dw-next').addEventListener('click', () => { dwStep = 'form'; paintDrawer(); sfx('tick'); });
+    } else if (dwStep === 'form') {
+      const c = (() => { try { return JSON.parse(store.get('buyer', '{}')) || {}; } catch (e) { return {}; } })();
+      d.innerHTML = head('معلومات التوصيل') + `
+        <form class="dw-b co" id="co" novalidate>
+          <label>الاسم الكامل<input name="name" autocomplete="name" value="${esc(c.name || '')}" required><span class="em"></span></label>
+          <label>رقم الهاتف<input name="phone" type="tel" inputmode="tel" dir="ltr" placeholder="07XX XXX XXXX" autocomplete="tel" value="${esc(c.phone || '')}" required><span class="em"></span></label>
+          <label>المحافظة<select name="gov" required><option value="">اختر المحافظة</option>${GOV.map(g => `<option ${c.gov === g ? 'selected' : ''}>${g}</option>`).join('')}</select><span class="em"></span></label>
+          <label>العنوان بالتفصيل<input name="addr" autocomplete="street-address" placeholder="المنطقة، أقرب نقطة دالّة" value="${esc(c.addr || '')}" required><span class="em"></span></label>
+          <label>ملاحظات (اختياري)<textarea name="note" placeholder="وقت مناسب للتوصيل، أو أي ملاحظة"></textarea></label>
+          <div class="co-sum">${t.lines.map(l => `<div class="sum-row"><span>${esc(l.name)} × <span dir="ltr">${l.qty}</span></span><b>${money(l.unit * l.qty)}</b></div>`).join('')}${sumHTML(t)}</div>
+        </form>
+        <div class="dw-f"><button class="btn wa lg" id="send-wa" style="justify-content:center">${SICON.wa}أرسل الطلب عبر واتساب</button><button class="btn tg" id="send-tg" style="justify-content:center">${SICON.tg}أو عبر تيليغرام</button><button class="btn" id="dw-back" style="justify-content:center">› رجوع إلى السلّة</button></div>`;
+      $('#dw-back').addEventListener('click', () => { dwStep = 'cart'; paintDrawer(); });
+      const f = $('#co');
+      const read = () => Object.fromEntries(new FormData(f).entries());
+      const valid = () => {
+        const v = read(); let ok = true;
+        const mark = (n, msg) => { const el = f.elements[n].closest('label'); el.classList.toggle('bad-f', !!msg); el.querySelector('.em').textContent = msg || ''; if (msg) ok = false; };
+        mark('name', v.name.trim().length < 3 ? 'اكتب اسمك الكامل.' : '');
+        const ph = v.phone.replace(/[^\d+]/g, '').replace(/^\+?964/, '0');
+        mark('phone', /^07\d{9}$/.test(ph) ? '' : 'اكتب رقماً عراقياً صحيحاً من 11 رقماً يبدأ بـ 07.');
+        mark('gov', v.gov ? '' : 'اختر المحافظة.');
+        mark('addr', v.addr.trim().length < 4 ? 'اكتب العنوان لنوصل الطلب.' : '');
+        if (!ok) { sfx('bad'); const bad = f.querySelector('.bad-f input, .bad-f select'); if (bad) bad.focus(); }
+        return ok ? { ...v, phone: ph } : null;
+      };
+      const send = via => {
+        const v = valid(); if (!v) return;
+        store.set('buyer', JSON.stringify({ name: v.name, phone: v.phone, gov: v.gov, addr: v.addr }));
+        const oid = 'EM-' + Date.now().toString(36).toUpperCase().slice(-6);
+        const msg = [`🛒 طلب جديد · ملازم «العقل الإنجليزي»`, `رقم الطلب: ${oid}`, '', ...t.lines.map(l => `• ${l.name} × ${l.qty} = ${iqd(l.unit * l.qty)} د.ع`), '',
+          t.disc ? `الخصم: ${iqd(t.disc)} د.ع` : null, `الإجمالي: ${iqd(t.total)} د.ع (+ التوصيل)`, 'الدفع: نقداً عند الاستلام', '',
+          `الاسم: ${v.name.trim()}`, `الهاتف: ${v.phone}`, `المحافظة: ${v.gov}`, `العنوان: ${v.addr.trim()}`, v.note.trim() ? `ملاحظات: ${v.note.trim()}` : null].filter(x => x !== null).join('\n');
+        const url = via === 'wa' ? `https://wa.me/${CERT_WA}?text=${encodeURIComponent(msg)}` : `https://t.me/${CERT_TG}`;
+        if (via === 'tg') { try { navigator.clipboard.writeText(msg); } catch (e) {} }
+        window.open(url, '_blank', 'noopener');
+        dwStep = 'done'; sfx('win'); confetti();
+        d.innerHTML = head('تم تجهيز طلبك') + `<div class="dw-b"><div class="done-ok"><span class="check">${ICON_CHECK}</span><h3>شكراً لك، ${esc(v.name.trim().split(' ')[0])}!</h3>
+          <p>${via === 'wa' ? 'فتحنا واتساب ورسالة طلبك جاهزة. اضغط «إرسال» هناك لتأكيد الطلب.' : 'نسخنا رسالة طلبك. الصقها في محادثة تيليغرام واضغط «إرسال».'}</p>
+          <span class="oid">${oid}</span><p class="hint" style="margin:0">احتفظ برقم الطلب. سنتواصل معك لتأكيد موعد التوصيل.</p>
+          <div class="buy-row" style="justify-content:center"><button class="btn" id="re-send">${via === 'wa' ? 'لم يفتح واتساب؟ أعد المحاولة' : 'انسخ الرسالة مرة أخرى'}</button><button class="btn primary" id="dw-fin">تم</button></div></div></div>`;
+        $('#dw-x').addEventListener('click', finish); $('#dw-fin').addEventListener('click', finish);
+        $('#re-send').addEventListener('click', () => { if (via === 'tg') { try { navigator.clipboard.writeText(msg); toast('تم نسخ الرسالة'); } catch (e) {} } window.open(url, '_blank', 'noopener'); });
+      };
+      const finish = () => { cart = {}; saveCart(); dwStep = 'cart'; closeCart(); refreshStore(); };
+      $('#send-wa').addEventListener('click', () => send('wa')); $('#send-tg').addEventListener('click', () => send('tg'));
+      f.addEventListener('submit', e => { e.preventDefault(); send('wa'); });
+    }
+    const x = $('#dw-x'); if (x && !x.onclick) x.addEventListener('click', closeCart);
+  }
+
+  /* store page */
+  function buyBlock(key) {
+    const q = cart[key] || 0;
+    return q ? `<div class="qty"><button data-q="${key}" data-d="1" aria-label="زيادة">+</button><span class="in">✓ في السلّة × <output>${q}</output></span><button data-q="${key}" data-d="-1" aria-label="إنقاص">−</button></div>`
+      : `<button class="btn ${key === 'bundle' ? 'gold lg' : 'buy'}" data-add="${key}">${ICON_BAG}${key === 'bundle' ? 'احصل على الباقة الكاملة' : 'أضف إلى السلّة'}</button>`;
+  }
+  function bindBuy(root) {
+    root.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => addToCart(b.dataset.add, b)));
+    root.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => setQty(b.dataset.q, +b.dataset.d)));
+  }
+  function refreshStore() {
+    paintCartBadge();
+    document.querySelectorAll('[data-buy]').forEach(el => { el.innerHTML = buyBlock(el.dataset.buy); bindBuy(el); });
+  }
+  function storeView() {
+    app.dataset.level = 'home';
+    view.innerHTML = `
+      <nav class="crumbs"><a href="#">الرئيسية</a><span>›</span><span>اشترِ الملازم</span></nav>
+      <section class="shop-hero"><span class="orb o1"></span><span class="orb o2"></span>
+        <span class="kicker">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px;vertical-align:-2px"')} النسخة المطبوعة الأصلية</span>
+        <h1>ملازم «العقل الإنجليزي» بين يديك</h1>
+        <p>خمس ملازم مطبوعة من الصفر حتى المستوى المتقدّم <span dir="ltr">C1</span>. في كل يوم رمز QR يفتح لك صوت كل كلمة واختبارها هنا مجاناً. اختر مستواك، أو خذ السلسلة كاملة بسعر أوفر.</p>
+        <div class="trust"><span>${ICON_TRUCK}توصيل لكل محافظات العراق</span><span>${ICON_CASH}الدفع عند الاستلام</span><span>${ICON_SCAN}رموز QR تعمل مدى الحياة</span><span>${ICON_HEAD}المنصّة الصوتية مجانية</span></div>
+      </section>
+
+      <section class="bundle rv"><div class="bundle-in">
+        <div class="fan" aria-hidden="true">${PRODUCTS.map((p, k) => `<img src="img/cover-${p.id}.jpg" alt="" style="--k:${k - 2};--z:${5 - Math.abs(k - 2)}" loading="lazy">`).join('')}</div>
+        <div>
+          <span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} الأكثر طلباً · الأوفر</span>
+          <h2>الباقة الكاملة · من <span dir="ltr">A1</span> إلى <span dir="ltr">C1</span></h2>
+          <p class="lead">رحلتك كاملة نحو الإتقان: 5 ملازم، 150 يوماً، 6,300 كلمة وتعبير.</p>
+          <div class="price"><b>${money(BUNDLE)}</b><s dir="ltr">${iqd(FULL)}</s><span class="save">وفّر <span dir="ltr">${iqd(BUNDLE_OFF)}</span> د.ع</span></div>
+          <ul class="feat"><li>الملازم الخمس مطبوعة: <span dir="ltr">A1 · A2 · B1 · B2 · C1</span></li><li>خطة يومية واضحة لـ 150 يوماً مع رمز QR لكل يوم</li><li>امتحان شهادة لكل مستوى عند الانتهاء منه</li><li>توصيل واحد لكل السلسلة</li></ul>
+          <div class="buy-row" data-buy="bundle"></div>
+        </div>
+      </div></section>
+
+      <div class="sec-h rv"><h2>أو اختر ملزمة مستواك</h2><span>Single workbooks</span></div>
+      <div class="products">${PRODUCTS.map((p, k) => `
+        <article class="p-card rv" data-level="${p.id}" style="--d:${k * 0.07}s">
+          <a class="p-cover" href="#${p.id}" aria-label="جرّب محتوى ${p.code} مجاناً"><span class="p-code" dir="ltr">${p.code}</span><img src="img/cover-${p.id}.jpg" alt="غلاف ملزمة ${p.code}" loading="lazy" width="910" height="1287"><span class="p-try">جرّب اليوم الأول مجاناً ←</span></a>
+          <div class="p-body"><b class="t">${esc(p.name)}</b><small>${esc(p.sub)}</small>
+            <div class="p-meta"><span>30 يوماً</span><span dir="ltr">${p.words} words</span><span>امتحان شهادة</span></div>
+            <div class="price"><b>${money(p.price)}</b></div>
+            <div class="p-buy" data-buy="${p.id}"></div></div>
+        </article>`).join('')}</div>
+
+      <div class="sec-h rv"><h2>ماذا تحصل مع كل ملزمة؟</h2><span>What's inside</span></div>
+      <div class="perks">
+        <div class="perk rv"><span class="ic">${ICON_SCAN}</span><b>رمز QR لكل يوم</b><span>امسحه من الملزمة ليفتح صفحة اليوم مباشرة: صوت كل كلمة وجملة وحوار.</span></div>
+        <div class="perk rv" style="--d:.07s"><span class="ic">${ICON_HEAD}</span><b>نطق أمريكي وبريطاني</b><span>استمع بالسرعة التي تناسبك، ودرّب نطقك بالميكروفون مع تقييم فوري.</span></div>
+        <div class="perk rv" style="--d:.14s"><span class="ic">${ICON_QUIZ}</span><b>اختبار ومراجعة يومية</b><span>10 أسئلة لكل يوم، ومراجعة ذكية جديدة كل يوم من الأيام التي درستها.</span></div>
+        <div class="perk rv" style="--d:.21s"><span class="ic">${ICON_STAR}</span><b>شهادة من الأكاديمية</b><span>امتحان شهادة مؤقّت لكل مستوى، وشهادة برقم تسلسلي ورمز تحقّق.</span></div>
+      </div>
+
+      <div class="sec-h rv"><h2>أسئلة شائعة</h2><span>FAQ</span></div>
+      <div class="faq rv">
+        <details><summary>كيف أدفع؟</summary><p>الدفع نقداً عند استلام الطلب. بعد إرسال طلبك عبر واتساب أو تيليغرام نتواصل معك لتأكيد العنوان وموعد التوصيل.</p></details>
+        <details><summary>كم تكلفة التوصيل ومدّته؟</summary><p>نوصل لكل محافظات العراق. تُحدَّد أجرة التوصيل ومدّته حسب محافظتك، ونخبرك بها عند تأكيد الطلب قبل الشحن.</p></details>
+        <details><summary>من أي مستوى أبدأ؟</summary><p>إذا كنت مبتدئاً فابدأ من <span dir="ltr">A1</span>. وإن لم تكن متأكداً، افتح اليوم الأول من أي مستوى هنا مجاناً وجرّب الكلمات والاختبار، ثم اختر المستوى المناسب.</p></details>
+        <details><summary>هل المنصّة الصوتية مجانية؟</summary><p>نعم. المنصّة والاختبارات وتدريب النطق مجانية للجميع، والملزمة المطبوعة هي الكتاب الذي ترافقه هذه المنصّة يوماً بيوم.</p></details>
+        <details><summary>هل تعمل رموز QR دائماً؟</summary><p>نعم، روابط الأيام ثابتة ولا تتغيّر، فكل رمز في الملزمة يفتح صفحته في أي وقت.</p></details>
+      </div>
+      <div class="review rv" style="margin-top:18px"><div><b>عندك سؤال قبل الشراء؟</b><span>راسلنا على تيليغرام أو واتساب وسنجيبك سريعاً.</span></div><a class="btn tg" href="https://t.me/${CERT_TG}" target="_blank" rel="noopener">${SICON.tg}تيليغرام</a><a class="btn wa" href="https://wa.me/${CERT_WA}" target="_blank" rel="noopener">${SICON.wa}واتساب</a></div>`;
+    window.scrollTo(0, 0);
+    refreshStore();
+  }
+  paintCartBadge();
 
   /* ---------------- certificate exams ---------------- */
   // رقم واتساب ويوزر تيليغرام لطلب الشهادة: عدّلهما هنا فقط
@@ -1619,6 +2258,7 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
     const L = { a1: 'A1 · Beginner', a2: 'A2 · Elementary', b1: 'B1 · Intermediate', b2: 'B2 · Upper-Intermediate', c1: 'C1 · Advanced' };
     let m;
     if (h === 'about') return 'م. أيهم محمد قاسم — المؤلف | The English Mind';
+    if (h === 'store') return 'اشترِ ملازم العقل الإنجليزي · Buy the workbooks | The English Mind';
     if (h === 'exam') return 'امتحانات الشهادة · Certificate Exams | The English Mind';
     if (h === 'verify' || h.startsWith('verify-')) return 'التحقّق من شهادة · Verify a Certificate | The English Mind';
     if ((m = h.match(/^([a-z]\d)-exam$/)) && L[m[1]]) return `${m[1].toUpperCase()} · Certificate Exam | The English Mind`;
@@ -1634,6 +2274,8 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
     document.title = pageTitle(h);
     const sect = h === 'about' ? 'about' : (h === 'exam' || /-exam$/.test(h)) ? 'exam' : h.startsWith('verify') ? 'verify' : '';
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === sect) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (h === 'store') { const sn = $('[data-nav="store"]'); if (sn) sn.setAttribute('aria-current', 'page'); }
+    if ($('#drawer').classList.contains('open')) closeCart();
     try {
       let m;
       if (h === 'exam') await examHub();
@@ -1645,12 +2287,26 @@ select.ex-input, input[type="date"].ex-input, input[type="number"].ex-input { fo
       else if ((m = h.match(/^([a-z]\d)-review$/))) await reviewView(m[1]);
       else if ((m = h.match(/^([a-z]\d)-d(\d{1,2})$/))) await dayView(m[1], parseInt(m[2], 10));
       else if (/^[a-z]\d$/.test(h)) await levelView(h);
+      else if (h === 'store') storeView();
       else if (h === 'about') aboutView();
       else await home();
+      afterRoute();
     } catch (e) {
       view.innerHTML = '<div class="err">تعذّر تحميل المحتوى. تحقق من اتصالك بالإنترنت ثم أعد فتح الصفحة.</div>';
     }
   }
+  /* page-enter animation + scroll reveal + header state */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .08 }) : null;
+  function afterRoute() {
+    view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter');
+    const els = view.querySelectorAll('.sec-h, .levels > *, .steps > *, .home-ex > *, .coach, .acad, .socials > *, .chips, .shop-teaser, .ex-hub > *, .grades > *, .card, .days > .day:nth-child(-n+30), .blk, .rv');
+    els.forEach((el, k) => { if (!el.classList.contains('rv')) { el.classList.add('rv'); if (el.parentElement && /levels|steps|home-ex|socials|ex-hub|grades|days/.test(el.parentElement.className)) el.style.setProperty('--d', (Math.min([...el.parentElement.children].indexOf(el), 12) * .05).toFixed(2) + 's'); } if (io) io.observe(el); else el.classList.add('in'); });
+    paintCartBadge();
+  }
+  const bar = $('.bar'), sp = $('#sprog');
+  const onScroll = () => { const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight; bar.classList.toggle('scrolled', y > 8); sp.style.setProperty('--sp', h > 0 ? Math.min(1, y / h).toFixed(4) : 0); };
+  window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  const setHdr = () => document.documentElement.style.setProperty('--hdr', bar.offsetHeight + 'px'); setHdr(); window.addEventListener('resize', setHdr, { passive: true });
   window.addEventListener('hashchange', route);
   route();
 })();
