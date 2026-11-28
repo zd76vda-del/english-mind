@@ -1,0 +1,2122 @@
+{
+ "a1": {
+  "struct": [
+   {
+    "k": "mc",
+    "q": "There ___ two apples on the table.",
+    "o": [
+     "is",
+     "are",
+     "be",
+     "am"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She ___ to school every day.",
+    "o": [
+     "go",
+     "goes",
+     "going",
+     "is go"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "___ you like coffee?",
+    "o": [
+     "Do",
+     "Does",
+     "Are",
+     "Is"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "This is ___ book. It belongs to me.",
+    "o": [
+     "I",
+     "me",
+     "my",
+     "mine's"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "My brother ___ a doctor.",
+    "o": [
+     "is",
+     "are",
+     "am",
+     "be"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "We ___ TV at the moment.",
+    "o": [
+     "watch",
+     "are watching",
+     "watches",
+     "watching"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I have ___ orange and a banana.",
+    "o": [
+     "a",
+     "an",
+     "the",
+     "some"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He can ___ very well.",
+    "o": [
+     "swims",
+     "swimming",
+     "swim",
+     "to swim"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "The keys are ___ the bag.",
+    "o": [
+     "at",
+     "in",
+     "on to",
+     "from"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "They ___ like fish.",
+    "o": [
+     "doesn't",
+     "don't",
+     "isn't",
+     "aren't"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "___ is your name?",
+    "o": [
+     "Who",
+     "What",
+     "Where",
+     "How"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I was born ___ 2010.",
+    "o": [
+     "on",
+     "at",
+     "in",
+     "by"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "How ___ brothers do you have?",
+    "o": [
+     "much",
+     "many",
+     "old",
+     "long"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Yesterday I ___ my grandmother.",
+    "o": [
+     "visit",
+     "visits",
+     "visited",
+     "visiting"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "Look at ___ birds in the sky!",
+    "o": [
+     "this",
+     "that",
+     "these",
+     "a"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "My sister is ___ than me.",
+    "o": [
+     "tall",
+     "taller",
+     "tallest",
+     "more tall"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "We ___ at home last night.",
+    "o": [
+     "was",
+     "were",
+     "are",
+     "be"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Please ___ the door.",
+    "o": [
+     "close",
+     "closes",
+     "closing",
+     "to closing"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "She doesn't have ___ money.",
+    "o": [
+     "some",
+     "any",
+     "many",
+     "a"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I usually get up ___ seven o'clock.",
+    "o": [
+     "in",
+     "on",
+     "at",
+     "to"
+    ],
+    "a": 2
+   }
+  ],
+  "passages": [
+   {
+    "title": "My Favourite Day",
+    "text": "My name is Omar and I am ten years old. My favourite day of the week is Friday. On Friday, I do not go to school. In the morning, I eat breakfast with my family. We have eggs, bread and tea. After breakfast, I play football with my cousins in the park near our house. My cousin Ali is very fast, but I am a good goalkeeper. At lunchtime, we go to my grandmother's house. She cooks rice and chicken for everyone. In the evening, I watch cartoons on TV and read a book before bed.",
+    "qs": [
+     {
+      "q": "Omar goes to school on Friday.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Omar is a good goalkeeper.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Where does the family eat lunch on Friday?",
+      "k": "mcq",
+      "o": [
+       "At a restaurant",
+       "At home",
+       "At his grandmother's house"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "title": "At the Market",
+    "text": "Sara goes to the market with her mother every Saturday. The market is big and busy. There are many shops with fruit, vegetables, clothes and toys. Sara's mother buys tomatoes, potatoes and apples. Sara likes the toy shop, but today she wants a new red bag for school. The bag costs ten thousand dinars. Her mother says it is a little expensive, but she buys it because Sara is a good student. They are happy and they go home by taxi.",
+    "qs": [
+     {
+      "q": "Sara goes to the market on Saturday.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Sara wants a new blue bag.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "How do they go home?",
+      "k": "mcq",
+      "o": [
+       "By bus",
+       "By taxi",
+       "On foot"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Our Classroom",
+    "text": "Our classroom is on the second floor of the school. It is a big room with three windows. There are twenty-five students in my class. My desk is next to the window, so I can see the trees outside. Our teacher is Mr Hassan. He teaches English and he is very kind. On the wall, there is a map of the world and a clock. We start our lessons at eight o'clock and finish at one o'clock.",
+    "qs": [
+     {
+      "q": "The classroom is on the first floor.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Mr Hassan teaches English.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "What time do lessons finish?",
+      "k": "mcq",
+      "o": [
+       "At eight o'clock",
+       "At twelve o'clock",
+       "At one o'clock"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "title": "My Pet Cat",
+    "text": "I have a pet cat. Her name is Mishmish and she is two years old. She is small and orange with white feet. Mishmish sleeps a lot, usually on the sofa in the living room. She likes fish and milk, but she does not like dogs. Every morning, she waits for me at the door when I go to school. When I come home, she runs to me. I love my cat very much.",
+    "qs": [
+     {
+      "q": "Mishmish is a big black cat.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Mishmish likes dogs.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Where does Mishmish usually sleep?",
+      "k": "mcq",
+      "o": [
+       "On the bed",
+       "On the sofa",
+       "In the garden"
+      ],
+      "a": 1
+     }
+    ]
+   }
+  ]
+ },
+ "a2": {
+  "struct": [
+   {
+    "k": "mc",
+    "q": "I ___ to Basra three times.",
+    "o": [
+     "have been",
+     "went",
+     "was going",
+     "am going"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "When I arrived, they ___ dinner.",
+    "o": [
+     "have",
+     "were having",
+     "had have",
+     "are having"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "This is the ___ film I have ever seen.",
+    "o": [
+     "good",
+     "better",
+     "best",
+     "most good"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "You ___ wear a seatbelt in the car. It's the law.",
+    "o": [
+     "must",
+     "can",
+     "might",
+     "would"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "If it rains, we ___ at home.",
+    "o": [
+     "stay",
+     "will stay",
+     "stayed",
+     "would stay"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She's interested ___ learning Spanish.",
+    "o": [
+     "on",
+     "in",
+     "at",
+     "for"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I'm not used to ___ up so early.",
+    "o": [
+     "get",
+     "getting",
+     "got",
+     "be getting"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He drove ___ because the road was icy.",
+    "o": [
+     "careful",
+     "carefully",
+     "more careful",
+     "care"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "We've lived here ___ 2019.",
+    "o": [
+     "for",
+     "since",
+     "from",
+     "ago"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "There isn't ___ milk left. Can you buy some?",
+    "o": [
+     "many",
+     "much",
+     "few",
+     "a few"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I ___ my homework yet.",
+    "o": [
+     "didn't finish",
+     "haven't finished",
+     "don't finish",
+     "wasn't finishing"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The museum ___ in 1950.",
+    "o": [
+     "built",
+     "was built",
+     "has build",
+     "is building"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Can you tell me where ___?",
+    "o": [
+     "is the station",
+     "the station is",
+     "does the station",
+     "the station"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I'm going ___ my uncle this weekend.",
+    "o": [
+     "visit",
+     "to visit",
+     "visiting",
+     "visited"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She ___ play the piano when she was five.",
+    "o": [
+     "can",
+     "could",
+     "may",
+     "must"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "This bag is ___ expensive for me.",
+    "o": [
+     "too",
+     "enough",
+     "very much",
+     "so much"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "Neither Ali ___ Sara came to the party.",
+    "o": [
+     "or",
+     "nor",
+     "and",
+     "but"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "We ___ to the cinema tomorrow. We've already bought tickets.",
+    "o": [
+     "go",
+     "are going",
+     "went",
+     "have gone"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He asked me ___ I wanted tea.",
+    "o": [
+     "that",
+     "if",
+     "what",
+     "which"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The man ___ lives next door is a pilot.",
+    "o": [
+     "which",
+     "who",
+     "whose",
+     "where"
+    ],
+    "a": 1
+   }
+  ],
+  "passages": [
+   {
+    "title": "A Day at the Zoo",
+    "text": "Last Thursday, our school took us on a trip to the zoo in Baghdad. We left school at nine o'clock and arrived about forty minutes later. First, we saw the lions. They were sleeping in the sun, and one of them looked very lazy. Then we visited the monkeys, which were the funniest animals in the zoo. One monkey took a boy's hat and everyone laughed. At midday, we had sandwiches under the trees. In the afternoon, a guide told us about the animals and how the zoo looks after them. I was tired when I got home, but it was one of the best days of the year.",
+    "qs": [
+     {
+      "q": "The journey to the zoo took about forty minutes.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The lions were very active.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "What did a monkey do?",
+      "k": "mcq",
+      "o": [
+       "It ate a sandwich.",
+       "It took a boy's hat.",
+       "It climbed on the guide."
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "My First Job",
+    "text": "When I was seventeen, I got my first job in a small café near my house. I worked there every weekend during the summer holiday. At first, it was difficult. I had to remember what every customer ordered, and I often made mistakes with the money. The owner, Mr Kareem, was patient and showed me how to make good coffee. After a few weeks, I felt more confident and I started to enjoy talking to the customers. I saved most of the money I earned, and at the end of the summer I bought my first laptop.",
+    "qs": [
+     {
+      "q": "The writer worked at the café every day.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Mr Kareem taught the writer how to make coffee.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "What did the writer buy with the money?",
+      "k": "mcq",
+      "o": [
+       "A phone",
+       "A laptop",
+       "A bicycle"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Moving to a New City",
+    "text": "Last year, my family moved from Najaf to Erbil because my father found a new job there. I was worried at first because I did not know anyone. The weather was also different; the winters in Erbil are much colder than in Najaf. On my first day at the new school, a girl called Dilan sat next to me and asked me to have lunch with her. We quickly became friends. Now I like living in Erbil. There are beautiful mountains near the city, and at weekends we often go for picnics with Dilan's family.",
+    "qs": [
+     {
+      "q": "The family moved because of the father's job.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Winters in Erbil are warmer than in Najaf.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "What does the writer often do at weekends now?",
+      "k": "mcq",
+      "o": [
+       "Visits Najaf",
+       "Goes for picnics",
+       "Works with her father"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "A Healthy Change",
+    "text": "Ahmed used to drink three or four cans of fizzy drink every day, and he rarely did any exercise. Last spring, his doctor told him that he needed to change his habits. So Ahmed made a plan. He stopped buying fizzy drinks and started drinking water and fresh juice instead. He also began walking to work instead of taking the bus, which takes him about twenty-five minutes. After three months, he felt much better. He sleeps well, he has more energy, and he has lost six kilos.",
+    "qs": [
+     {
+      "q": "Ahmed's doctor advised him to change his habits.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Ahmed now takes the bus to work.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False"
+      ],
+      "a": 1
+     },
+     {
+      "q": "How much weight did Ahmed lose?",
+      "k": "mcq",
+      "o": [
+       "Three kilos",
+       "Six kilos",
+       "Twenty-five kilos"
+      ],
+      "a": 1
+     }
+    ]
+   }
+  ]
+ },
+ "b1": {
+  "struct": [
+   {
+    "k": "mc",
+    "q": "If I ___ more time, I would learn to play the guitar.",
+    "o": [
+     "have",
+     "had",
+     "will have",
+     "would have"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "By the time we got to the station, the train ___.",
+    "o": [
+     "left",
+     "has left",
+     "had left",
+     "was leaving"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "I wish I ___ speak French.",
+    "o": [
+     "can",
+     "could",
+     "will",
+     "should"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She suggested ___ a taxi.",
+    "o": [
+     "to take",
+     "taking",
+     "take",
+     "we taking"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "You ___ have told me earlier! I could have helped.",
+    "o": [
+     "must",
+     "should",
+     "would",
+     "can"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The report must ___ by Friday.",
+    "o": [
+     "finish",
+     "be finished",
+     "have finish",
+     "finishing"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He's been working here ___ five years.",
+    "o": [
+     "since",
+     "for",
+     "during",
+     "ago"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "That's the restaurant ___ we had our first date.",
+    "o": [
+     "which",
+     "where",
+     "who",
+     "whose"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I'm looking forward ___ you soon.",
+    "o": [
+     "to see",
+     "seeing",
+     "to seeing",
+     "see"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "She told me that she ___ tired.",
+    "o": [
+     "is",
+     "was",
+     "has been",
+     "will be"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "___ the rain, we went for a walk.",
+    "o": [
+     "Although",
+     "Despite",
+     "However",
+     "Even"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I'd rather you ___ smoke in here.",
+    "o": [
+     "don't",
+     "didn't",
+     "won't",
+     "not"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "This time next week, I ___ on a beach.",
+    "o": [
+     "will lie",
+     "will be lying",
+     "am lying",
+     "lie"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He used to ___ a lot, but now he doesn't.",
+    "o": [
+     "travel",
+     "travelling",
+     "travelled",
+     "travels"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "The film was so ___ that I fell asleep.",
+    "o": [
+     "bored",
+     "boring",
+     "bore",
+     "boredom"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "We need to ___ a decision soon.",
+    "o": [
+     "do",
+     "make",
+     "take up",
+     "have"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Could you turn ___ the music? It's too loud.",
+    "o": [
+     "up",
+     "down",
+     "off from",
+     "over"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "It's the first time I ___ sushi.",
+    "o": [
+     "eat",
+     "ate",
+     "have eaten",
+     "am eating"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "Unless you hurry, you ___ the bus.",
+    "o": [
+     "miss",
+     "will miss",
+     "missed",
+     "would miss"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I can't afford ___ a new car this year.",
+    "o": [
+     "buying",
+     "to buy",
+     "buy",
+     "bought"
+    ],
+    "a": 1
+   }
+  ],
+  "passages": [
+   {
+    "title": "The Rise of Online Learning",
+    "text": "Ten years ago, most people thought of studying as something that happened in a classroom. Today, millions of learners take courses online, from short video lessons to full university degrees. The main attraction is flexibility: students can study at any time and from any place, which is especially useful for people who work or have families. However, online learning is not perfect. Many students find it hard to stay motivated without a teacher in front of them, and a large number never finish the courses they start. Experts suggest that learners should set a fixed timetable, join online study groups and take regular breaks. Some universities now combine online lessons with occasional face-to-face meetings, hoping to offer the best of both worlds.",
+    "qs": [
+     {
+      "q": "The writer says flexibility is the main advantage of online learning.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Most students who start online courses finish them.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Online courses are cheaper than traditional university courses.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "What do some universities now do?",
+      "k": "mcq",
+      "o": [
+       "Offer only online lessons",
+       "Mix online lessons with some face-to-face meetings",
+       "Stop offering degrees online",
+       "Give students free laptops"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Why Teenagers Need More Sleep",
+    "text": "Many parents complain that their teenage children go to bed late and find it almost impossible to wake up in the morning. Scientists say this is not simply laziness. During the teenage years, the body's internal clock changes, and the hormone that makes us feel sleepy is released later in the evening than in children or adults. As a result, many teenagers do not feel tired until eleven o'clock or even later. Because they still need around nine hours of sleep, early school start times can leave them seriously tired. Lack of sleep has been linked to poor concentration, bad moods and lower exam results. In some countries, schools that started lessons an hour later reported better attendance and higher grades.",
+    "qs": [
+     {
+      "q": "Scientists believe teenagers sleep late because they are lazy.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Teenagers need about nine hours of sleep.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Teenagers who use phones at night sleep less.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "What happened in schools that started lessons later?",
+      "k": "mcq",
+      "o": [
+       "Students complained more",
+       "Attendance and grades improved",
+       "Teachers worked longer hours",
+       "Exams became easier"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "A Village That Saved Its River",
+    "text": "Twenty years ago, the river that runs through the village of Al-Hamra was so polluted that nobody could swim or fish in it. Rubbish was thrown into the water, and waste from a nearby factory turned it a dark brown colour. Then a group of local teachers decided to act. They organised weekend clean-ups and invited students to collect plastic from the riverbanks. At first, only a few people came, but as photos of the cleaner river spread on social media, more and more volunteers joined. The group also persuaded the factory to treat its waste before releasing it. Today, fish have returned to the river, and families come from nearby towns to spend the day on its banks.",
+    "qs": [
+     {
+      "q": "The clean-up project was started by local teachers.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Many volunteers joined from the very first weekend.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The government paid for the clean-up.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "What helped to attract more volunteers?",
+      "k": "mcq",
+      "o": [
+       "Money from the factory",
+       "Photos shared on social media",
+       "A competition between schools",
+       "A television report"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Learning a Language Through Films",
+    "text": "Watching films is one of the most enjoyable ways to improve a foreign language, but simply sitting in front of the screen is not always enough. Teachers recommend starting with films you already know in your own language, so that you can follow the story easily. At first, it is helpful to use subtitles in your own language; later, you should switch to subtitles in the language you are learning, and finally try watching without any subtitles at all. Another useful technique is to pause the film after an interesting sentence and repeat it aloud, copying the actor's pronunciation and intonation. Learners who do this regularly often find that their listening skills improve faster than their reading skills.",
+    "qs": [
+     {
+      "q": "Teachers recommend beginning with completely new films.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The final step is to watch without subtitles.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Comedies are the best type of film for learners.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Why should learners repeat sentences aloud?",
+      "k": "mcq",
+      "o": [
+       "To remember the story",
+       "To copy pronunciation and intonation",
+       "To write better essays",
+       "To finish the film faster"
+      ],
+      "a": 1
+     }
+    ]
+   }
+  ]
+ },
+ "b2": {
+  "struct": [
+   {
+    "k": "mc",
+    "q": "If she had studied harder, she ___ the exam.",
+    "o": [
+     "would pass",
+     "would have passed",
+     "will pass",
+     "passed"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Not only ___ late, but he also forgot the documents.",
+    "o": [
+     "he arrived",
+     "did he arrive",
+     "he did arrive",
+     "arrived he"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I'd rather ___ at home tonight than go out.",
+    "o": [
+     "stay",
+     "to stay",
+     "staying",
+     "stayed"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "The project, ___ was funded by the EU, was a success.",
+    "o": [
+     "that",
+     "which",
+     "what",
+     "who"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She must ___ the email; she hasn't replied yet.",
+    "o": [
+     "not have seen",
+     "haven't seen",
+     "not see",
+     "not to have seen"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "It's high time we ___ a new system.",
+    "o": [
+     "introduce",
+     "introduced",
+     "will introduce",
+     "have introduced"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "By 2030, scientists ___ a cure for the disease.",
+    "o": [
+     "will find",
+     "will have found",
+     "are finding",
+     "found"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He denied ___ the money.",
+    "o": [
+     "to steal",
+     "stealing",
+     "steal",
+     "that steal"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "___ I known about the traffic, I would have left earlier.",
+    "o": [
+     "If",
+     "Had",
+     "Have",
+     "Should"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The meeting has been ___ until next week.",
+    "o": [
+     "put off",
+     "put out",
+     "put up",
+     "put on"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "She's used to ___ long hours.",
+    "o": [
+     "work",
+     "working",
+     "worked",
+     "have worked"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I'll lend you the car ___ you drive carefully.",
+    "o": [
+     "unless",
+     "provided that",
+     "in case",
+     "even if"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The house is said ___ haunted.",
+    "o": [
+     "being",
+     "to be",
+     "that it is",
+     "be"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Hardly had we sat down ___ the phone rang.",
+    "o": [
+     "than",
+     "when",
+     "then",
+     "that"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "You needn't ___ so much food. Only four people are coming.",
+    "o": [
+     "have cooked",
+     "cooked",
+     "to cook",
+     "cooking"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "He speaks as if he ___ the boss.",
+    "o": [
+     "is",
+     "were",
+     "will be",
+     "has been"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "We had our kitchen ___ last month.",
+    "o": [
+     "paint",
+     "painted",
+     "painting",
+     "to paint"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The more you practise, ___ you become.",
+    "o": [
+     "the more confident",
+     "more confident",
+     "the most confident",
+     "most confident"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "She made a ___ effort to finish on time.",
+    "o": [
+     "deliberate",
+     "deliberately",
+     "deliberation",
+     "deliberating"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "There's no point ___ about it now.",
+    "o": [
+     "to worry",
+     "in worrying",
+     "worry",
+     "for worrying"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "I regret ___ you that your application was unsuccessful.",
+    "o": [
+     "informing",
+     "to inform",
+     "inform",
+     "informed"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He's the person ___ advice I value most.",
+    "o": [
+     "who",
+     "whom",
+     "whose",
+     "which"
+    ],
+    "a": 2
+   },
+   {
+    "k": "mc",
+    "q": "The new policy will come into ___ next month.",
+    "o": [
+     "effect",
+     "affect",
+     "force on",
+     "action"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "Little ___ that the decision would change her life.",
+    "o": [
+     "she knew",
+     "did she know",
+     "she did know",
+     "knew she"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "We ran ___ of petrol on the motorway.",
+    "o": [
+     "out",
+     "off",
+     "away",
+     "down"
+    ],
+    "a": 0
+   }
+  ],
+  "passages": [
+   {
+    "title": "The Hidden Cost of Fast Fashion",
+    "text": "Over the past two decades, clothing has become cheaper and more disposable than ever before. Fast-fashion brands release new collections every few weeks, encouraging shoppers to buy more and wear each item fewer times. While consumers enjoy low prices, the environmental bill is considerable. The industry consumes vast quantities of water, and the synthetic fibres used in many garments release tiny plastic particles every time they are washed. Moreover, a large proportion of unwanted clothing ends up in landfill rather than being recycled, partly because mixed fabrics are extremely difficult to separate. Campaigners argue that the solution lies not only with manufacturers but also with buyers, who could choose fewer, better-made items and repair them rather than replacing them. Some brands have responded by offering repair services and second-hand sections, although critics question whether these initiatives are anything more than marketing.",
+    "qs": [
+     {
+      "q": "Fast-fashion brands release new collections every few weeks.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Most unwanted clothing is recycled.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Clothes made from natural fibres are always more expensive.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Why is recycling clothes often difficult?",
+      "k": "mcq",
+      "o": [
+       "Shoppers refuse to give clothes away",
+       "Mixed fabrics are hard to separate",
+       "Recycling factories are too far away",
+       "Synthetic fibres cannot be washed"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Working From Home: A Mixed Blessing",
+    "text": "When offices around the world closed during the pandemic, many employees discovered that they could do their jobs perfectly well from their kitchen tables. Surveys since then have shown that a majority of office workers would like to continue working from home at least part of the week. The benefits are obvious: no long commute, more time with family and greater control over one's working day. Yet the arrangement also has drawbacks that are less immediately visible. Some workers report feeling isolated, while others find that the boundary between work and personal life gradually disappears, leading them to answer emails late into the night. Managers, for their part, worry that younger employees miss out on the informal learning that happens when colleagues sit side by side. As a result, many companies are now experimenting with hybrid models that combine remote work with regular days in the office.",
+    "qs": [
+     {
+      "q": "Most office workers would like to work from home some of the time.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "All workers find it easier to separate work and personal life at home.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Working from home has reduced companies' profits.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "What concerns managers about younger employees?",
+      "k": "mcq",
+      "o": [
+       "They work fewer hours",
+       "They miss informal learning from colleagues",
+       "They prefer to stay in the office",
+       "They do not answer emails"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Can Video Games Be Good for You?",
+    "text": "Video games have long been blamed for a range of social problems, from poor school results to aggressive behaviour. However, a growing body of research suggests that the picture is more complicated. Several studies have found that certain action games can improve players' attention and their ability to process visual information quickly. Puzzle and strategy games, meanwhile, appear to encourage planning and problem-solving. Researchers are careful to point out that these benefits depend heavily on the type of game and the amount of time spent playing. Excessive gaming, particularly late at night, is still associated with poor sleep and reduced physical activity. The key message, according to most experts, is moderation: games can be a valuable part of a balanced lifestyle, but they should not replace exercise, sleep or face-to-face friendships.",
+    "qs": [
+     {
+      "q": "Some action games may improve attention.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Researchers say all types of game have the same benefits.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Girls play video games less than boys.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "What is the main message of most experts?",
+      "k": "mcq",
+      "o": [
+       "Games should be banned for children",
+       "Games are good only for adults",
+       "Games are fine in moderation",
+       "Games improve sleep"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "title": "The Return of Local Food",
+    "text": "In many cities, farmers' markets that had almost disappeared are attracting crowds again. Shoppers say they are drawn by the freshness of the produce and the chance to meet the people who grow it. There are environmental arguments too: food that travels shorter distances generally requires less fuel for transport, and small farms are often more likely to protect local plant varieties. Nevertheless, the picture is not entirely straightforward. Some studies have shown that the way food is produced can matter more than how far it travels; vegetables grown in heated greenhouses nearby may have a larger carbon footprint than those imported from a sunnier country. Price is another obstacle, as locally produced food is frequently more expensive, which means it remains out of reach for many families on lower incomes.",
+    "qs": [
+     {
+      "q": "Shoppers value the freshness of produce at farmers' markets.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Local food always has a smaller carbon footprint than imported food.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Farmers' markets are open only at weekends.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Why can local food be a problem for some families?",
+      "k": "mcq",
+      "o": [
+       "It is not fresh enough",
+       "It is often more expensive",
+       "It is hard to find in cities",
+       "It contains more chemicals"
+      ],
+      "a": 1
+     }
+    ]
+   }
+  ]
+ },
+ "c1": {
+  "struct": [
+   {
+    "k": "mc",
+    "q": "Were the government ___ taxes, there would be protests.",
+    "o": [
+     "raising",
+     "to raise",
+     "raised",
+     "raise"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Under no circumstances ___ the door be left unlocked.",
+    "o": [
+     "should",
+     "you should",
+     "must you",
+     "can't"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "She would sooner resign ___ accept the new terms.",
+    "o": [
+     "than",
+     "that",
+     "rather",
+     "to"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "The findings ___ doubt on the original theory.",
+    "o": [
+     "cast",
+     "threw up",
+     "put",
+     "gave"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "Much ___ I admire his work, I cannot support his methods.",
+    "o": [
+     "as",
+     "though",
+     "even",
+     "while"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "It was not until the 1990s ___ the problem was widely recognised.",
+    "o": [
+     "when",
+     "that",
+     "which",
+     "since"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "He is widely ___ to be the finest pianist of his generation.",
+    "o": [
+     "regarded",
+     "considered",
+     "thought of",
+     "seen as"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The proposal was rejected on the ___ that it was too expensive.",
+    "o": [
+     "grounds",
+     "basis of",
+     "reason",
+     "terms"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "Such ___ the demand that tickets sold out in minutes.",
+    "o": [
+     "is",
+     "was",
+     "had",
+     "did"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She took the criticism ___ her stride.",
+    "o": [
+     "in",
+     "on",
+     "with",
+     "under"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "I'd sooner you ___ mention this to anyone.",
+    "o": [
+     "don't",
+     "didn't",
+     "won't",
+     "not"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The company is on the ___ of bankruptcy.",
+    "o": [
+     "verge",
+     "border",
+     "limit",
+     "rim"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "No sooner had the concert started ___ the power went off.",
+    "o": [
+     "when",
+     "than",
+     "then",
+     "that"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The minister's remarks were ___ out of context.",
+    "o": [
+     "taken",
+     "brought",
+     "put",
+     "drawn"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "___ to the public in 1998, the gallery attracts millions of visitors.",
+    "o": [
+     "Opening",
+     "Opened",
+     "Having opened",
+     "To open"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "Her argument doesn't hold ___ when you look at the evidence.",
+    "o": [
+     "water",
+     "ground",
+     "true",
+     "fast"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "The new rules are bound ___ controversy.",
+    "o": [
+     "causing",
+     "to cause",
+     "cause",
+     "for causing"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "It's no ___ that he got the job; he's extremely talented.",
+    "o": [
+     "wonder",
+     "surprise that",
+     "doubt",
+     "question"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "He was ___ to admit that he had been wrong.",
+    "o": [
+     "reluctant",
+     "unwilling to be",
+     "resistant",
+     "opposed"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "We must ___ the balance between growth and sustainability.",
+    "o": [
+     "strike",
+     "hit",
+     "make",
+     "find out"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "Rarely ___ such a talented young player.",
+    "o": [
+     "we have seen",
+     "have we seen",
+     "we saw",
+     "seen we have"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "The report highlights the need for ___ reform.",
+    "o": [
+     "far-reaching",
+     "far-reached",
+     "far-reach",
+     "farther-reaching"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "Given ___ chance, I'd do it all again.",
+    "o": [
+     "a",
+     "the",
+     "one",
+     "any"
+    ],
+    "a": 1
+   },
+   {
+    "k": "mc",
+    "q": "She is by ___ the most experienced member of the team.",
+    "o": [
+     "far",
+     "much",
+     "most",
+     "all"
+    ],
+    "a": 0
+   },
+   {
+    "k": "mc",
+    "q": "The negotiations ended ___ deadlock.",
+    "o": [
+     "in",
+     "at",
+     "on",
+     "with"
+    ],
+    "a": 0
+   }
+  ],
+  "passages": [
+   {
+    "title": "The Myth of Multitasking",
+    "text": "In an age of constant notifications, the ability to juggle several tasks at once is often presented as a desirable, even essential, skill. Job advertisements routinely ask for candidates who can multitask, and many people pride themselves on answering emails while sitting in meetings. Yet the scientific evidence paints a rather less flattering picture. What we experience as multitasking is, in most cases, rapid switching between tasks, and each switch carries a cognitive cost. Studies have repeatedly shown that people who habitually divide their attention perform worse on tests of memory and concentration than those who tend to focus on one thing at a time. Ironically, heavy multitaskers are frequently the most confident about their abilities, which suggests that the habit may distort our perception of our own performance. None of this means that every form of combined activity is harmful; listening to music while running, for instance, poses few problems because one of the activities is largely automatic. The difficulty arises when two tasks compete for the same mental resources, such as reading a report while following a conversation.",
+    "qs": [
+     {
+      "q": "According to the writer, most multitasking is actually rapid task-switching.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Heavy multitaskers tend to underestimate their abilities.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Women are generally better at multitasking than men.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Why is listening to music while running less of a problem?",
+      "k": "mcq",
+      "o": [
+       "Music improves concentration",
+       "Running is largely automatic",
+       "Both activities use the same resources",
+       "Runners rarely listen closely"
+      ],
+      "a": 1
+     },
+     {
+      "q": "What does the word \"flattering\" suggest about the scientific evidence?",
+      "k": "mcq",
+      "o": [
+       "It supports the popular view of multitasking",
+       "It is less positive than people would like",
+       "It is still incomplete",
+       "It mainly concerns job advertisements"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "title": "Why We Trust Strangers Online",
+    "text": "Every day, millions of people hand over money to sellers they have never met, book rooms in the homes of complete strangers and accept rides from drivers whose only credentials are a few stars on a screen. A generation ago, such behaviour would have seemed reckless. What has changed is not human nature but the infrastructure of trust. Rating systems, verified profiles and secure payment platforms have created a substitute for the personal reputation that once circulated within small communities. Economists describe this as a shift from institutional trust, placed in banks and governments, to distributed trust, spread across networks of individuals. The system is far from flawless: reviews can be bought or fabricated, and a handful of negative ratings can unfairly damage a small business. Moreover, the very ease with which we now trust strangers can be exploited by fraudsters who carefully construct convincing profiles. Even so, the overall effect has been to make cooperation between strangers possible on a scale that would have been unimaginable before the internet.",
+    "qs": [
+     {
+      "q": "The writer believes human nature has changed in recent decades.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Ratings and verified profiles have partly replaced personal reputation.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Most online reviews are fake.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "What do economists mean by \"distributed trust\"?",
+      "k": "mcq",
+      "o": [
+       "Trust placed mainly in governments",
+       "Trust spread across networks of individuals",
+       "Trust that is shared within families",
+       "Trust that can be bought online"
+      ],
+      "a": 1
+     },
+     {
+      "q": "What is the writer's overall view of the new system of trust?",
+      "k": "mcq",
+      "o": [
+       "It is entirely reliable",
+       "It has done more harm than good",
+       "It is imperfect but has enabled large-scale cooperation",
+       "It will soon be replaced by banks"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "title": "The Value of Boredom",
+    "text": "Few experiences are as universally disliked as boredom. We go to considerable lengths to avoid it, filling every spare moment with our phones, and parents often feel guilty if their children complain of having nothing to do. Recent psychological research, however, suggests that boredom may serve a useful purpose. Far from being a sign of a dull mind, it appears to act as a signal that our current activity is no longer meeting our needs, prompting us to look for something more meaningful. In one frequently cited experiment, participants who had first completed a deliberately tedious task went on to produce more creative ideas than those who had not. Researchers speculate that, when the mind is under-stimulated, it begins to wander, making unexpected connections between ideas. The concern is that by eliminating boredom entirely, we may also be depriving ourselves of the mental space in which original thinking develops. This is not an argument for deliberately making life tedious, but rather for tolerating occasional periods of inactivity instead of reaching instinctively for distraction.",
+    "qs": [
+     {
+      "q": "Research suggests boredom may encourage people to seek more meaningful activities.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Participants who did a tedious task produced fewer creative ideas.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Children are more easily bored than adults.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "According to researchers, what happens when the mind is under-stimulated?",
+      "k": "mcq",
+      "o": [
+       "It stops working efficiently",
+       "It begins to wander and connect ideas",
+       "It becomes more anxious",
+       "It focuses more closely on the task"
+      ],
+      "a": 1
+     },
+     {
+      "q": "What does the writer recommend?",
+      "k": "mcq",
+      "o": [
+       "Making life deliberately boring",
+       "Banning phones for children",
+       "Accepting occasional inactivity rather than seeking distraction",
+       "Avoiding tedious tasks altogether"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "title": "The Language of Persuasion",
+    "text": "Advertisers have long understood that the way a message is framed can be as influential as its content. Describing a yoghurt as \"ninety per cent fat-free\" rather than \"ten per cent fat\" makes it noticeably more appealing, even though the two statements are logically identical. Psychologists refer to this phenomenon as the framing effect, and it extends well beyond marketing. Doctors who present a treatment in terms of survival rates rather than mortality rates find that patients are more willing to accept it, and politicians carefully choose between words such as \"tax relief\" and \"tax cuts\" because of the associations each carries. Awareness of framing does not make us immune to it, but it can encourage us to pause and reformulate a choice in different terms before reaching a decision. Some educators argue that recognising such techniques should form part of basic schooling, given how much of the information we encounter is designed, at least in part, to persuade.",
+    "qs": [
+     {
+      "q": "The two descriptions of the yoghurt contain different information.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The framing effect is not limited to advertising.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Most patients refuse treatments described with mortality rates.",
+      "k": "tf",
+      "o": [
+       "True",
+       "False",
+       "Not given"
+      ],
+      "a": 2
+     },
+     {
+      "q": "According to the writer, what can awareness of framing do?",
+      "k": "mcq",
+      "o": [
+       "Make us completely immune to persuasion",
+       "Encourage us to restate a choice before deciding",
+       "Help us write better advertisements",
+       "Stop politicians from using certain words"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Why do some educators want framing taught in schools?",
+      "k": "mcq",
+      "o": [
+       "Because students dislike advertising",
+       "Because much information is designed to persuade",
+       "Because it improves exam results",
+       "Because doctors request it"
+      ],
+      "a": 1
+     }
+    ]
+   }
+  ]
+ }
+}

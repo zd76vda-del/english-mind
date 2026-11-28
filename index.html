@@ -947,6 +947,65 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
 .p-badge { position: absolute; top: 12px; inset-inline-end: 12px; background: var(--bad); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; z-index: 2; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
 .p-card.sold .p-cover img { filter: grayscale(.85); opacity: .7; }
 .p-card.sold .price b { color: var(--mute); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+/* ===================== placement test ===================== */
+.pt-hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 26px; padding: 30px 24px; color: #fff; box-shadow: var(--shadow-lg); display: grid; gap: 22px; align-items: center;
+  background: radial-gradient(90% 120% at 100% 100%, rgba(76,195,138,.32), transparent 60%), radial-gradient(80% 90% at 0% 0%, rgba(125,176,255,.35), transparent 60%), linear-gradient(135deg, #0B2545, #13315C 60%, #134074); }
+.pt-hero .orb { position: absolute; border-radius: 50%; filter: blur(50px); z-index: -1; animation: orb 14s ease-in-out infinite alternate; }
+.pt-hero .o1 { width: 240px; height: 240px; background: #4CC38A; opacity: .3; bottom: -110px; right: -40px; }
+.pt-hero .o2 { width: 200px; height: 200px; background: #7DB0FF; opacity: .35; top: -80px; left: -40px; animation-delay: -6s; }
+@media (min-width: 860px) { .pt-hero { grid-template-columns: 1.3fr .7fr; padding: 34px 32px; } }
+.pt-hero .kicker { background: rgba(255,255,255,.14); color: #B7F0D2; }
+.pt-hero h1 { margin: 12px 0 8px; font-size: clamp(26px, 5.4vw, 40px); line-height: 1.2; }
+.pt-hero p { margin: 0; color: rgba(255,255,255,.85); line-height: 1.85; max-width: 60ch; }
+.pt-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.pt-facts div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 9px 6px; text-align: center; }
+.pt-facts b { display: block; font: 900 18px var(--f-en); }
+.pt-facts span { font-size: 12px; color: rgba(255,255,255,.75); }
+.pt-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.pt-cta .btn:not(.gold) { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; }
+.pt-meter { direction: ltr; display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 190px; }
+.pt-meter span { display: grid; justify-items: center; gap: 6px; }
+.pt-meter b { font: 900 13px var(--f-en); color: rgba(255,255,255,.85); }
+.pt-meter i { width: 26px; border-radius: 8px 8px 4px 4px; height: calc(30px + var(--i) * 26px); background: linear-gradient(180deg, #B7F0D2, #4CC38A); opacity: calc(.45 + var(--i) * .1); transform-origin: bottom; animation: bar 1s var(--spring) both; animation-delay: calc(.2s + var(--i) * .09s); box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+@keyframes bar { from { transform: scaleY(0); } }
+.pt-hist { display: flex; gap: 8px; flex-wrap: wrap; }
+.pt-hist div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px; display: grid; text-align: center; box-shadow: var(--shadow); }
+.pt-hist b { font: 900 20px var(--f-disp); color: var(--brand); }
+.pt-hist span { font-size: 12px; color: var(--mute); font-family: var(--f-en); }
+.pt-top { position: sticky; top: calc(var(--hdr, 0px) + 8px); z-index: 12; display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); }
+@media (max-width: 760px) { .pt-top { top: 8px; } }
+.pt-top .prog { flex: 1; }
+.pt-res { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 28px 20px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+.pt-res::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; background: radial-gradient(70% 100% at 50% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent); pointer-events: none; }
+.pt-badge { position: relative; display: grid; justify-items: center; gap: 4px; margin: 14px auto 6px; }
+.pt-badge b { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; font: 900 50px var(--f-disp); color: #fff; background: radial-gradient(circle at 30% 25%, #6FA8FF, #1D5FBF 60%, #123E80); box-shadow: 0 0 0 8px var(--brand-soft), 0 20px 40px rgba(29,95,191,.35); animation: pop .9s var(--spring) both; }
+.pt-badge > span { font-weight: 700; font-size: 18px; margin-top: 8px; animation: fbIn .6s .3s var(--ease) both; }
+.pt-can { max-width: 56ch; margin: 6px auto 0; color: var(--mute); line-height: 1.85; animation: fbIn .6s .45s var(--ease) both; }
+.pt-scale { --pos: .5; direction: ltr; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 520px; margin: 22px auto 8px; padding-top: 18px; }
+.pt-scale span { font: 800 12.5px var(--f-en); padding: 7px 0; border-radius: 8px; background: var(--surface-2); color: var(--mute); }
+.pt-scale span.on { background: var(--brand); color: #fff; }
+.pt-pin { position: absolute; top: 0; left: calc(var(--pos) * 100%); width: 0; height: 0; border: 8px solid transparent; border-top-color: var(--gold); transform: translateX(-50%); animation: pin 1.2s .5s var(--ease) both; }
+@keyframes pin { from { left: 0; } }
+.pt-stats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.pt-stats div { min-width: 110px; background: var(--surface-2); border-radius: 14px; padding: 9px 12px; }
+.pt-stats b { display: block; font: 900 19px var(--f-en); }
+.pt-stats span { font-size: 12.5px; color: var(--mute); }
+.pt-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pt-skills div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 2px; text-align: center; box-shadow: var(--shadow); }
+.pt-skills span { color: var(--mute); font-size: 14px; }
+.pt-skills b { font: 900 28px var(--f-disp); color: var(--brand); }
+.pt-skills small { color: var(--mute); }
+.shop-teaser .mini.one { padding: 0; }
+.shop-teaser .mini.one img { width: 118px; margin: 0; transform: rotate(-4deg); }
+.pt-teaser { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 16px; padding: 16px 18px; border-radius: 20px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, color-mix(in srgb, #4CC38A 12%, var(--surface)), var(--surface)); border: 1px solid color-mix(in srgb, #4CC38A 35%, var(--line)); box-shadow: var(--shadow); transition: transform .4s var(--ease), box-shadow .4s; }
+.pt-teaser:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.pt-teaser > div { flex: 1; min-width: 220px; display: grid; gap: 3px; }
+.pt-teaser b { font-size: 17px; }
+.pt-teaser > div > span { color: var(--mute); font-size: 14px; line-height: 1.7; }
+.pt-dial { direction: ltr; display: flex; gap: 3px; align-items: flex-end; height: 44px; }
+.pt-dial i { font: 900 9px var(--f-en); font-style: normal; color: #fff; width: 22px; height: calc(14px + var(--i) * 6px); border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #6FD3A3, #1E8F5A); display: grid; place-items: end center; padding-bottom: 2px; animation: bar 1s var(--spring) both; animation-delay: calc(var(--i) * .07s); }
+@media (prefers-reduced-motion: reduce) { .pt-meter i, .pt-badge b, .pt-badge > span, .pt-can, .pt-pin, .pt-dial i, .pt-hero .orb { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -954,7 +1013,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
 <div dir="rtl" id="app" data-level="home">
   <header class="bar"><div class="wrap">
     <a class="brand" href="#" aria-label="الصفحة الرئيسية"><img src="img/logo-full.png" alt="Ayham Academy" width="560" height="545"><span class="bt"><b dir="ltr">The English Mind</b><span>العقل الإنجليزي</span></span></a>
-    <nav class="nav" aria-label="القائمة"><a class="navlink shop" data-nav="store" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>اشترِ الملازم</a><a class="navlink" data-nav="exam" href="#exam">امتحانات الشهادة</a><a class="navlink" data-nav="verify" href="#verify">تحقّق من شهادة</a><a class="navlink" data-nav="about" id="nav-about" href="#about">عن المدرّب</a></nav>
+    <nav class="nav" aria-label="القائمة"><a class="navlink shop" data-nav="store" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>اشترِ الملازم</a><a class="navlink" data-nav="level" href="#level-test">اختبر مستواك</a><a class="navlink" data-nav="exam" href="#exam">امتحانات الشهادة</a><a class="navlink" data-nav="verify" href="#verify">تحقّق من شهادة</a><a class="navlink" data-nav="about" id="nav-about" href="#about">عن المدرّب</a></nav>
     <div class="prefs">
       <div class="seg" role="group" aria-label="اللهجة"><button id="acc-us" data-acc="us">أمريكي</button><button id="acc-uk" data-acc="uk">بريطاني</button></div>
       <div class="seg" role="group" aria-label="السرعة"><button id="rate-slow" data-rate="0.72">بطيء</button><button id="rate-norm" data-rate="0.95">عادي</button></div>
@@ -976,7 +1035,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
         <li><a href="#c1">C1 · Advanced — المستوى الخامس (1500 كلمة وتعبير)</a></li>
       </ul>
       <h2>امتحانات الشهادة · Certificate exams</h2>
-      <p><a href="#exam">امتحان مؤقّت لكل مستوى من A1 إلى C1، ودرجة النجاح 60%</a> · <a href="#verify">تحقّق من شهادة</a></p>
+      <p><a href="#exam">امتحان مؤقّت لكل مستوى من A1 إلى C1، ودرجة النجاح 60%</a> · <a href="#verify">تحقّق من شهادة</a> · <a href="#level-test">اختبار تحديد مستوى مجاني (Free English level test)</a></p>
       <h2>المؤلف · Author</h2>
       <p><a href="#about">م. أيهم محمد قاسم — Eng. Ayham Mohamed Qasim</a>، مؤسس <span dir="ltr">Ayham Academy</span>.</p>
     </section>
@@ -986,7 +1045,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
       <div class="f-brand"><span class="logo-tile f-tile"><img src="img/logo-full.png" alt="Ayham Academy" width="560" height="545" loading="lazy"></span><div><b dir="ltr">The English Mind</b><span>العقل الإنجليزي · من A1 إلى C1</span></div></div>
       <div class="f-icons" id="f-icons"></div>
     </div>
-    <nav class="f-nav" aria-label="روابط الموقع"><a href="#">الرئيسية</a><a href="#store">اشترِ الملازم</a><a href="#a1">A1</a><a href="#a2">A2</a><a href="#b1">B1</a><a href="#b2">B2</a><a href="#c1">C1</a><a href="#exam">امتحانات الشهادة</a><a href="#verify">تحقّق من شهادة</a><a href="#about">عن المدرّب</a></nav>
+    <nav class="f-nav" aria-label="روابط الموقع"><a href="#">الرئيسية</a><a href="#store">اشترِ الملازم</a><a href="#level-test">اختبر مستواك</a><a href="#a1">A1</a><a href="#a2">A2</a><a href="#b1">B1</a><a href="#b2">B2</a><a href="#c1">C1</a><a href="#exam">امتحانات الشهادة</a><a href="#verify">تحقّق من شهادة</a><a href="#about">عن المدرّب</a></nav>
     <p class="f-copy">© 2026 <span dir="ltr">Ayham Academy</span> · م. أيهم محمد قاسم. جميع الحقوق محفوظة. يُمنع نسخ محتوى ملازم «العقل الإنجليزي» أو هذه المنصّة أو إعادة نشره دون إذن.</p>
   </div></footer>
   <div id="sprog" aria-hidden="true"></div>
@@ -1188,7 +1247,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
           <h1>العقل الإنجليزي <span class="p-en" lang="en" dir="ltr">The English Mind</span></h1>
           <p>خمس ملازم تأخذك خطوة بخطوة من الصفر حتى المستوى المتقدّم <span dir="ltr">C1</span>، ومعها هذه المنصّة المجانية: صوت لكل كلمة وجملة، واختبار لكل يوم، وتدريب على النطق، وامتحان شهادة لكل مستوى.</p>
           <div class="p-stats"><div><b>5</b><span>مستويات</span></div><div><b>6,300</b><span>كلمة وتعبير</span></div><div><b>150</b><span>يوماً</span></div><div><b class="ar">مجاناً</b><span>بلا تسجيل</span></div></div>
-          <div class="p-cta"><a class="btn primary" href="#a1">ابدأ من المستوى الأول</a><a class="btn gold" href="#store">${ICON_BAG}اشترِ الملازم</a><a class="btn" href="#exam">امتحانات الشهادة</a></div>
+          <div class="p-cta"><a class="btn primary" href="#a1">ابدأ من المستوى الأول</a><a class="btn gold" href="#store">${ICON_BAG}اشترِ الملازم</a><a class="btn" href="#level-test">${ICON_QUIZ}اختبر مستواك مجاناً</a></div>
         </div>
         ${coachStage('light')}
         <div class="p-show">
@@ -1210,6 +1269,9 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
           <span class="code" dir="ltr">${esc(l.code)}</span><b>${esc(l.name)}</b><small>${esc(l.sub)}</small>
           <span class="meta">${l.file ? `<span>30 يوماً</span><span dir="ltr">${l.words} words</span>` : '<span>30 يوماً</span><em>قريباً</em>'}</span>
         </button>`).join('')}</div>
+
+      <a class="pt-teaser" href="#level-test"><span class="pt-dial" aria-hidden="true">${['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</span>
+        <div><b>لا تعرف من أين تبدأ؟</b><span>اختبار تحديد مستوى مجاني وذكي من 10 دقائق يخبرك بمستواك من <span dir="ltr">A1</span> إلى <span dir="ltr">C2</span> والملزمة المناسبة لك.</span></div><span class="btn gold">${ICON_QUIZ}اختبر مستواك الآن</span></a>
 
       <div class="sec-h"><h2>كيف تستخدم المنصّة؟</h2><span>How it works</span></div>
       <div class="steps">
@@ -2046,6 +2108,182 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
   }
   applyStore(null); paintCartBadge(); loadStore();
 
+  /* ---------------- free placement test (#level-test) ----------------
+     Adaptive like Cambridge/Oxford placement tests: each answer moves the next question up or down.
+     Ability is estimated with a Rasch (1-parameter IRT) model; every visitor gets a different random set. */
+  const PT_LEVELS = [
+    { code: 'A1', name: 'المبتدئ', en: 'Beginner', id: 'a1', can: 'تفهم وتستخدم عبارات يومية بسيطة جداً، وتعرّف بنفسك وتسأل أسئلة أساسية.' },
+    { code: 'A2', name: 'الأساسي', en: 'Elementary', id: 'a2', can: 'تتواصل في مواقف يومية مألوفة مثل التسوّق والعمل والعائلة، وتصف ماضيك وبيئتك بجمل بسيطة.' },
+    { code: 'B1', name: 'المتوسط', en: 'Intermediate', id: 'b1', can: 'تتعامل مع معظم مواقف السفر، وتتحدث عن تجاربك وآرائك وخططك، وتفهم الأفكار الرئيسية لموضوع واضح.' },
+    { code: 'B2', name: 'فوق المتوسط', en: 'Upper-Intermediate', id: 'b2', can: 'تتحدث بطلاقة وعفوية مع الناطقين بها، وتفهم النصوص المعقدة، وتدافع عن رأيك بحجج واضحة.' },
+    { code: 'C1', name: 'المتقدّم', en: 'Advanced', id: 'c1', can: 'تستخدم اللغة بمرونة وفعالية في الدراسة والعمل، وتفهم المعاني الضمنية في النصوص الطويلة الصعبة.' },
+    { code: 'C2', name: 'الإتقان', en: 'Proficient', id: 'c1', can: 'تفهم تقريباً كل ما تسمعه أو تقرؤه بسهولة، وتعبّر عن نفسك بدقة عالية حتى في المواقف المعقدة.' }
+  ];
+  const PT_LEN = 32, PT_MIN_ITEMS = 18, PT_KEY = 'pt-current', PT_HIST = 'pt-history';
+  let ptBank = null;
+  async function placementBank() { if (ptBank) return ptBank; const r = await fetch('placement.json'); ptBank = await r.json(); return ptBank; }
+  // item difficulty on a logit scale: level 1..6 -> -2.5..+2.5, adjusted by task type
+  const TYPE_ADJ = { vocab: -0.35, listen: 0.1, gram: 0, gap: 0.45, def: 0.15, read: 0.2 };
+  const diffOf = it => (it.lv - 3.5) * 1.0 + (TYPE_ADJ[it.k] || 0);
+  const pCorrect = (th, b, guess) => guess + (1 - guess) / (1 + Math.exp(-(th - b)));
+  // EAP ability estimate over a grid with a normal prior (robust for short tests)
+  function estimate(resp) {
+    const G = []; for (let t = -4; t <= 4.001; t += 0.1) G.push(t);
+    const post = G.map(t => { let l = Math.exp(-((t + 0.3) ** 2) / 2 / 1.8); for (const r of resp) { const p = pCorrect(t, r.b, r.g); l *= r.ok ? p : 1 - p; } return l; });
+    const Z = post.reduce((s, x) => s + x, 0) || 1, mean = G.reduce((s, t, i) => s + t * post[i], 0) / Z;
+    const sd = Math.sqrt(G.reduce((s, t, i) => s + (t - mean) ** 2 * post[i], 0) / Z);
+    return { th: mean, se: sd };
+  }
+  const levelOf = th => Math.max(0, Math.min(5, Math.floor(th + 3)));   // index into PT_LEVELS
+  const guessOf = it => it.k === 'gap' ? 0 : it.k === 'read' && it.o && it.o.length === 2 ? 0.5 : 1 / Math.max(2, (it.o || []).length);
+  const SKILL = { vocab: 'المفردات', def: 'المفردات', gram: 'القواعد', gap: 'القواعد', read: 'القراءة', listen: 'الاستماع' };
+
+  function ptPlan(B, r) {
+    // section quotas keep every test balanced: ~11 vocab, ~10 grammar, ~5 listening, 1 passage (3-5 qs)
+    return { quota: { vocab: 7, def: 4, gram: 6, gap: 4, listen: 5 }, used: new Set(), passageDone: false };
+  }
+  function nextItem(x, B, r) {
+    const est = estimate(x.resp), target = (x.resp.length < 3 ? -0.9 : est.th) + (r() - 0.5) * 0.5;   // small jitter = different paths for similar people
+    const n = x.resp.length;
+    // a reading passage around the middle of the test, at the level we currently estimate
+    if (!x.plan.passageDone && n >= 10) {
+      const lv = Math.max(1, Math.min(5, levelOf(est.th) + 1));
+      const ps = shuffle(B.passages.filter(p => Math.abs(p.lv - lv) <= 0 && !x.plan.used.has(p.id)), r);
+      if (ps.length) { x.plan.passageDone = true; x.plan.used.add(ps[0].id); return { k: 'passage', p: ps[0] }; }
+    }
+    const left = Object.entries(x.plan.quota).filter(([, q]) => q > 0).map(([k]) => k);
+    const kinds = left.length ? left : ['vocab', 'gram', 'gap', 'listen', 'def'];
+    // weight kinds by remaining quota, then pick the unused item whose difficulty is closest to the target
+    const kind = shuffle(kinds.flatMap(k => Array(Math.max(1, x.plan.quota[k] || 1)).fill(k)), r)[0];
+    let pool = B.items.filter(it => it.k === kind && !x.plan.used.has(it.id));
+    if (!pool.length) pool = B.items.filter(it => !x.plan.used.has(it.id));
+    const ranked = pool.map(it => [Math.abs(diffOf(it) - target) + r() * 0.35, it]).sort((a, b) => a[0] - b[0]);
+    const it = ranked[0][1]; x.plan.used.add(it.id); if (x.plan.quota[kind] > 0) x.plan.quota[kind]--;
+    return it;
+  }
+  const savedPt = () => { try { return JSON.parse(store.get(PT_KEY, 'null')); } catch (e) { return null; } };
+  const savePt = x => store.set(PT_KEY, JSON.stringify({ ...x, plan: { ...x.plan, used: [...x.plan.used] } }));
+  function restorePt(x) { if (x && x.plan) x.plan.used = new Set(x.plan.used); return x; }
+
+  async function placementView() {
+    app.dataset.level = 'home';
+    const B = await placementBank();
+    const hist = (() => { try { return JSON.parse(store.get(PT_HIST, '[]')) || []; } catch (e) { return []; } })();
+    const sv = restorePt(savedPt());
+    view.innerHTML = `
+      <nav class="crumbs"><a href="#">الرئيسية</a><span>›</span><span>اختبار تحديد المستوى</span></nav>
+      <section class="pt-hero"><span class="orb o1"></span><span class="orb o2"></span>
+        <div class="pt-hero-in">
+          <span class="kicker">Free English Level Test</span>
+          <h1>ما هو مستواك في الإنجليزية؟</h1>
+          <p>اختبار مجاني وذكي يتكيّف مع إجاباتك: كلما أجبت صحيحاً صعُبت الأسئلة، وكلما أخطأت سهُلت، تماماً مثل اختبارات تحديد المستوى العالمية. في النهاية تعرف مستواك من <span dir="ltr">A1</span> إلى <span dir="ltr">C2</span> والملزمة المناسبة لك.</p>
+          <div class="pt-facts"><div><b dir="ltr">~${PT_LEN}</b><span>سؤالاً</span></div><div><b dir="ltr">10–15</b><span>دقيقة</span></div><div><b dir="ltr">A1–C2</b><span>ستة مستويات</span></div><div><b>مجاني</b><span>بلا تسجيل</span></div></div>
+          <div class="pt-cta">${sv && !sv.done ? `<button class="btn gold lg" id="pt-resume">أكمل اختبارك (${sv.resp.length}/${PT_LEN})</button><button class="btn lg" id="pt-new">ابدأ من جديد</button>` : `<button class="btn gold lg" id="pt-go">ابدأ الاختبار الآن</button>`}</div>
+        </div>
+        <div class="pt-meter" aria-hidden="true">${PT_LEVELS.map((l, i) => `<span style="--i:${i}"><b dir="ltr">${l.code}</b><i></i></span>`).join('')}</div>
+      </section>
+      <div class="sec-h rv"><h2>كيف يعمل الاختبار؟</h2><span>How it works</span></div>
+      <div class="steps">
+        <div class="step"><span class="ic">${ICON_QUIZ}</span><b>أسئلة متنوعة</b><span>مفردات وقواعد وقراءة واستماع، من بنك فيه أكثر من ${Math.floor(B.items.length / 100) * 100} سؤال و${B.passages.length} نصّاً.</span></div>
+        <div class="step"><span class="ic">${ICON_REP}</span><b>يتكيّف معك</b><span>كل إجابة تحدد صعوبة السؤال التالي، فلا تضيع وقتك في أسئلة سهلة جداً أو صعبة جداً.</span></div>
+        <div class="step"><span class="ic">${ICON_STAR}</span><b>مختلف لكل شخص</b><span>الأسئلة تُختار عشوائياً في كل محاولة، فلن تجد نفس الاختبار مرتين.</span></div>
+        <div class="step"><span class="ic">${ICON_HEAD}</span><b>نتيجة مفصّلة</b><span>مستواك الإجمالي، ومستواك في كل مهارة، والملزمة التي تناسبك لتبدأ منها.</span></div>
+      </div>
+      <p class="hint" style="margin-top:14px">ملاحظة: هذا اختبار تحديد مستوى للإرشاد فقط، وليس شهادة. للحصول على شهادة، ادخل <a href="#exam">امتحانات الشهادة</a>.</p>
+      ${hist.length ? `<div class="sec-h rv"><h2>نتائجك السابقة</h2><span>History</span></div><div class="pt-hist">${hist.slice(-5).reverse().map(h => `<div><b dir="ltr">${esc(h.code)}</b><span>${esc(h.date)}</span></div>`).join('')}</div>` : ''}`;
+    window.scrollTo(0, 0);
+    const start = () => { const seed = Date.now() ^ Math.floor(Math.random() * 1e9); const x = { seed, step: 0, resp: [], plan: ptPlan(B), queue: [], done: false, t0: Date.now() }; savePt(x); runPlacement(x, B); };
+    const go = $('#pt-go'); if (go) go.addEventListener('click', start);
+    const nw = $('#pt-new'); if (nw) nw.addEventListener('click', start);
+    const rs = $('#pt-resume'); if (rs) rs.addEventListener('click', () => runPlacement(sv, B));
+  }
+
+  function runPlacement(x, B) {
+    const r = rng(x.seed + x.resp.length * 7919 + x.queue.length);
+    view.innerHTML = `
+      <nav class="crumbs"><a href="#">الرئيسية</a><span>›</span><a href="#level-test">اختبار تحديد المستوى</a><span>›</span><span>الأسئلة</span></nav>
+      <div class="pt-top"><div class="prog"><span dir="ltr" id="pt-n"></span><span class="bar2"><i id="pt-bar"></i></span></div><button class="btn sm" id="pt-quit">إنهاء</button></div>
+      <div class="stage" id="stage"></div>`;
+    $('#pt-quit').addEventListener('click', () => { if (x.resp.length < PT_MIN_ITEMS) { if (!confirm(`أجبت عن ${x.resp.length} سؤالاً فقط. النتيجة تحتاج ${PT_MIN_ITEMS} سؤالاً على الأقل لتكون دقيقة. هل تريد الخروج؟ يمكنك المتابعة لاحقاً.`)) return; location.hash = 'level-test'; return; } finishPlacement(x, B); });
+    window.scrollTo(0, 0);
+    const show = () => {
+      stop();
+      const est = estimate(x.resp);
+      const enough = x.resp.length >= PT_LEN || (x.resp.length >= 26 && est.se < 0.3);
+      if (enough && !x.queue.length) return finishPlacement(x, B);
+      let it = x.queue.length ? x.queue.shift() : nextItem(x, B, r);
+      if (it.k === 'passage') { const p = it.p; x.queue = shuffle(p.qs, r).slice(0, p.lv >= 3 ? 4 : 3).map((q, qi) => ({ id: p.id + 'q' + qi, k: 'read', lv: p.lv, q: q.q, o: q.o, a: q.a, title: p.title, text: p.text })); it = x.queue.shift(); }
+      savePt(x);
+      const total = Math.max(PT_LEN, x.resp.length + 1 + x.queue.length);
+      $('#pt-n').textContent = `${x.resp.length + 1} / ${total}`; $('#pt-bar').style.width = (x.resp.length / total * 100) + '%';
+      // shuffle options for every visitor (answers never sit in the same position)
+      let opts = null, ans = it.a;
+      if (it.o) { const order = shuffle(it.o.map((_, k) => k), r); opts = order.map(k => it.o[k]); ans = order.indexOf(it.a); }
+      const stage = view.querySelector('#stage'); stage.classList.remove('stage-swap'); void stage.offsetWidth; stage.classList.add('stage-swap');
+      const gap = t => esc(t).replace(/_{3,}/g, '<u>&nbsp;</u>');
+      let body = '';
+      if (it.k === 'vocab') body = `<p class="qk">ما معنى هذه الكلمة؟</p><div class="qbig"><span dir="ltr">${esc(it.w)}</span></div>`;
+      else if (it.k === 'def') body = `<p class="qk">أيّ كلمة يصفها هذا التعريف؟</p><p class="qdef">${esc(it.q)}</p>`;
+      else if (it.k === 'gram') body = `<p class="qk">اختر الكلمة المناسبة لإكمال الجملة:</p><p class="qsent">${gap(it.q)}</p>`;
+      else if (it.k === 'gap') body = `<p class="qk">اكتب الكلمة أو الكلمات الناقصة (بالإنجليزية):</p><p class="qsent">${gap(it.q)}</p><input class="ex-input" id="pt-type" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type your answer…">`;
+      else if (it.k === 'listen') body = `<p class="qk">استمع للجملة، ثم اختر الكلمة التي سمعتها:</p><button class="bigplay" id="pt-say" aria-label="استمع">${ICON}</button><p class="hint" id="pt-plays">يمكنك الاستماع مرّتين.</p>`;
+      else if (it.k === 'read') body = `<p class="qk">اقرأ النصّ ثم أجب:</p><div class="ex-passage"><b>${esc(it.title)}</b><p>${esc(it.text)}</p></div><p class="qsent" style="margin-top:12px;font-weight:700">${esc(it.q)}</p>`;
+      stage.innerHTML = `${body}${opts ? `<div class="opts">${opts.map((o, k) => `<button class="opt${it.k === 'vocab' ? '' : ' en'}" data-k="${k}">${esc(o)}</button>`).join('')}</div>` : ''}
+        <div class="next"><button class="btn" id="pt-skip">لا أعرف</button>${it.k === 'gap' ? '<button class="btn primary" id="pt-ok">تأكيد</button>' : ''}</div>`;
+      let plays = 0;
+      if (it.k === 'listen') { const say = () => { if (plays >= 2) return; plays++; play([{ text: it.say, label: 'الاستماع', rate: 0.92 }]); $('#pt-plays').textContent = plays >= 2 ? 'انتهت مرّات الاستماع.' : 'بقيت مرّة واحدة.'; if (plays >= 2) $('#pt-say').disabled = true; }; $('#pt-say').addEventListener('click', say); setTimeout(say, 350); }
+      const answer = ok => {
+        x.resp.push({ id: it.id, k: it.k, lv: it.lv, b: diffOf(it), g: ok === 'skip' ? 0 : guessOf(it), ok: ok === true });
+        x.step++; savePt(x); sfx(ok ? 'tick' : 'tick'); setTimeout(show, 260);
+      };
+      stage.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { stage.querySelectorAll('.opt').forEach(o => o.disabled = true); b.classList.add('sel'); answer(+b.dataset.k === ans); }));
+      if (it.k === 'gap') { const inp = $('#pt-type'); inp.focus(); const ok = () => { if (!inp.value.trim()) { inp.focus(); return; } inp.disabled = true; answer(typedOk(inp.value, it.a)); }; $('#pt-ok').addEventListener('click', ok); inp.addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); }
+      $('#pt-skip').addEventListener('click', () => answer('skip'));
+    };
+    show();
+  }
+
+  function finishPlacement(x, B) {
+    stop(); x.done = true; savePt(x);
+    const est = estimate(x.resp), li = levelOf(est.th), L = PT_LEVELS[li];
+    // position within the level for the meter (0..1 across A1..C2)
+    const pos = Math.max(0, Math.min(1, (est.th + 3) / 6));
+    const skills = {};
+    x.resp.forEach(r => { const s = SKILL[r.k]; skills[s] = skills[s] || []; skills[s].push(r); });
+    const skillRows = Object.entries(skills).map(([s, rs]) => { const e = estimate(rs); const l = PT_LEVELS[levelOf(e.th)]; return { s, code: rs.length >= 3 ? l.code : '—', n: rs.length, right: rs.filter(r => r.ok).length }; });
+    const right = x.resp.filter(r => r.ok).length, mins = Math.max(1, Math.round((Date.now() - x.t0) / 60000));
+    const date = new Date().toISOString().slice(0, 10);
+    try { const h = JSON.parse(store.get(PT_HIST, '[]')) || []; h.push({ code: L.code, date, th: +est.th.toFixed(2) }); store.set(PT_HIST, JSON.stringify(h.slice(-10))); } catch (e) {}
+    store.set(PT_KEY, 'null');
+    const book = PT_LEVELS[Math.min(4, li)];
+    const shareTxt = `My English level is ${L.code} (${L.en}) on The English Mind free level test! What's yours? ${SITE_URL}#level-test`;
+    view.innerHTML = `
+      <nav class="crumbs"><a href="#">الرئيسية</a><span>›</span><a href="#level-test">اختبار تحديد المستوى</a><span>›</span><span>النتيجة</span></nav>
+      <section class="pt-res">
+        <span class="kicker">Your English Level</span>
+        <div class="pt-badge"><b dir="ltr">${L.code}</b><span>${L.name} · <span dir="ltr">${L.en}</span></span></div>
+        <p class="pt-can">${L.can}</p>
+        <div class="pt-scale" style="--pos:${pos.toFixed(3)}">${PT_LEVELS.map((l, i) => `<span class="${i === li ? 'on' : ''}" dir="ltr">${l.code}</span>`).join('')}<i class="pt-pin"></i></div>
+        <div class="pt-stats"><div><b dir="ltr">${right}/${x.resp.length}</b><span>إجابة صحيحة</span></div><div><b dir="ltr">${mins}</b><span>دقيقة</span></div><div><b>${est.se < 0.4 ? 'عالية' : est.se < 0.55 ? 'جيدة' : 'تقريبية'}</b><span>دقّة النتيجة</span></div></div>
+      </section>
+      <div class="sec-h"><h2>مستواك في كل مهارة</h2><span>By skill</span></div>
+      <div class="pt-skills">${skillRows.map(s => `<div><span>${s.s}</span><b dir="ltr">${s.code}</b><small dir="ltr">${s.right}/${s.n}</small></div>`).join('')}</div>
+      <p class="hint">مستوى المهارة يحتاج 3 أسئلة على الأقل منها؛ يظهر «—» إن كانت الأسئلة أقل.</p>
+      <div class="sec-h"><h2>خطوتك التالية</h2><span>What next</span></div>
+      <a class="shop-teaser" href="#${book.id}" data-level="${book.id}">
+        <div><span class="tag-best">${ICON_STAR.replace('<svg', '<svg style="width:13px;height:13px"')} الملزمة المناسبة لك</span>
+          <h3>ابدأ بملزمة «العقل الإنجليزي» <span dir="ltr">${book.code}</span> · ${book.name}</h3>
+          <p>${li >= 5 ? 'مستواك ممتاز! ملزمة C1 تساعدك على صقل لغتك والحفاظ عليها، وامتحان شهادة C1 يثبت مستواك.' : `جرّب اليوم الأول من مستوى <span dir="ltr">${book.code}</span> مجاناً الآن، ثم احصل على الملزمة المطبوعة لتكمل رحلتك.`}</p>
+          <span class="btn gold">جرّب اليوم الأول مجاناً</span></div>
+        <div class="mini one" aria-hidden="true"><img src="img/cover-${book.id}.jpg" alt="" loading="lazy"></div>
+      </a>
+      <div class="buy-row" style="justify-content:center;margin-top:16px"><a class="btn primary" href="#store">${ICON_BAG}اشترِ الملزمة</a><a class="btn" href="#${book.id}-exam">امتحان شهادة ${book.code}</a><button class="btn" id="pt-share">${ICON_OUT}شارك نتيجتك</button><button class="btn" id="pt-again">أعد الاختبار</button></div>
+      <p class="hint" style="text-align:center">هذه نتيجة إرشادية تقديرية من اختبار قصير، وليست شهادة رسمية.</p>`;
+    window.scrollTo(0, 0); sfx('win'); if (li >= 3) confetti();
+    $('#pt-again').addEventListener('click', () => { location.hash = 'level-test'; if (location.hash === '#level-test') route(); });
+    $('#pt-share').addEventListener('click', async () => { try { if (navigator.share) await navigator.share({ title: 'The English Mind', text: shareTxt }); else { await navigator.clipboard.writeText(shareTxt); toast('تم نسخ النتيجة. الصقها أينما تريد.'); } } catch (e) {} });
+  }
+
   /* ---------------- certificate exams ---------------- */
   // رقم واتساب ويوزر تيليغرام لطلب الشهادة: عدّلهما هنا فقط
   const CERT_WA = '9647737359910';
@@ -2070,9 +2308,15 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
     return 'EM-' + lvl.toUpperCase() + '-' + h.toString(36).toUpperCase().padStart(7, '0').slice(-6);
   }
   const bankCache = {};
+  let examExtra = null;
   async function bank(id) {
     if (bankCache[id]) return bankCache[id];
-    const r = await fetch(`exam-${id}.json`); bankCache[id] = await r.json(); return bankCache[id];
+    const r = await fetch(`exam-${id}.json`); const base = await r.json();
+    // extra questions and passages (exam-extra.json) widen the pool so attempts differ more; optional
+    if (!examExtra) examExtra = await fetch('exam-extra.json').then(x => x.ok ? x.json() : {}).catch(() => ({}));
+    const ex = examExtra[id] || {};
+    bankCache[id] = { ...base, struct: [...base.struct, ...(ex.struct || [])], passages: [...base.passages, ...(ex.passages || [])] };
+    return bankCache[id];
   }
   const CONTR = [[/\bcan't\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/\bshan't\b/g, 'shall not'], [/n't\b/g, ' not'], [/'re\b/g, ' are'], [/'ve\b/g, ' have'], [/'ll\b/g, ' will'], [/\bi'm\b/g, 'i am']];
   function normAns(t) {
@@ -2153,8 +2397,10 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
         const h = Math.floor(n / 2);
         qs.push(...shuffle(B.kt, r).slice(0, h).map(x => ({ ...x, sec })), ...shuffle(B.wf, r).slice(0, n - h).map(x => ({ ...x, sec })));
       } else if (sec === 'read') {
-        const per = Math.ceil(n / B.passages.length); let left = n;
-        B.passages.forEach((p, pi) => { const take = Math.min(per, left, p.qs.length); left -= take; p.qs.slice(0, take).forEach(q => qs.push({ sec, k: 'read', pi, q: q.q, o: q.o, a: q.a })); });
+        // two random passages per attempt (from 6 per level), questions in random order
+        const chosen = shuffle(B.passages.map((p, pi) => pi), r).slice(0, 2);
+        const per = Math.ceil(n / chosen.length); let left = n;
+        chosen.forEach(pi => { const p = B.passages[pi]; const take = Math.min(per, left, p.qs.length); left -= take; shuffle(p.qs, r).slice(0, take).forEach(q => qs.push({ sec, k: 'read', pi, q: q.q, o: q.o, a: q.a })); });
       } else if (sec === 'listen') qs.push(...listenItems(L, n, r, id));
     }
     return qs;
@@ -2455,6 +2701,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
     let m;
     if (h === 'about') return 'م. أيهم محمد قاسم — المؤلف | The English Mind';
     if (h === 'store') return 'اشترِ ملازم العقل الإنجليزي · Buy the workbooks | The English Mind';
+    if (h === 'level-test') return 'اختبار تحديد المستوى المجاني · Free English Level Test | The English Mind';
     if (h === 'exam') return 'امتحانات الشهادة · Certificate Exams | The English Mind';
     if (h === 'verify' || h.startsWith('verify-')) return 'التحقّق من شهادة · Verify a Certificate | The English Mind';
     if ((m = h.match(/^([a-z]\d)-exam$/)) && L[m[1]]) return `${m[1].toUpperCase()} · Certificate Exam | The English Mind`;
@@ -2471,6 +2718,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
     const sect = h === 'about' ? 'about' : (h === 'exam' || /-exam$/.test(h)) ? 'exam' : h.startsWith('verify') ? 'verify' : '';
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === sect) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (h === 'store') { const sn = $('[data-nav="store"]'); if (sn) sn.setAttribute('aria-current', 'page'); }
+    if (h === 'level-test') { const sn = $('[data-nav="level"]'); if (sn) sn.setAttribute('aria-current', 'page'); }
     if ($('#drawer').classList.contains('open')) closeCart();
     clearInterval(hookTimer);
     try {
@@ -2485,6 +2733,7 @@ body:has(#fab:not([hidden])) .site-foot .wrap { padding-bottom: 100px; }
       else if ((m = h.match(/^([a-z]\d)-d(\d{1,2})$/))) await dayView(m[1], parseInt(m[2], 10));
       else if (/^[a-z]\d$/.test(h)) await levelView(h);
       else if (h === 'store') await storeView();
+      else if (h === 'level-test') await placementView();
       else if (h === 'about') aboutView();
       else await home();
       afterRoute();
